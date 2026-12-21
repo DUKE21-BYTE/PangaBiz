@@ -3,12 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>pangaBIZ — Every Shilling Accounted For | Digital Shop Notebook & POS</title>
-    <meta name="description" content="The digital notebook for Kenyan dukas, salons, pharmacies, kiosks, and retail businesses. 3-second POS, Customer Debt Book (Madeni), Day Close Cash Balancing, and an AI shop advisor.">
-    <meta property="og:title" content="pangaBIZ — Every Shilling Accounted For" />
-    <meta property="og:description" content="Fast 3-second POS, Customer Madeni Book, Morning Float & Evening Cash Balancing, Voice Journal, and AI Advisor. 100% Offline Ready." />
+    <title>pangaBIZ — Digital Shop POS, Online Store &amp; Madeni Book for Kenya</title>
+    <meta name="description" content="Free offline-first POS, M-Pesa STK Push, Online Storefront menu, Bluetooth thermal printing, barcode scanner, Customer Madeni Book &amp; AI shop advisor built for Kenyan dukas, cafes, salons, pharmacies, and multi-branch businesses.">
+    <meta name="keywords" content="pangaBIZ, Kenya POS app, free POS Kenya, duka app, madeni book app, M-Pesa STK push POS, online menu Kenya, thermal printer POS Android, barcode scanner POS, offline POS app Kenya, business ledger Kenya, multi-branch POS">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="author" content="pangaBIZ">
+    <meta name="theme-color" content="#16523A">
+    <link rel="canonical" href="https://duke21-byte.github.io/PangaBiz/">
+    <meta property="og:title" content="pangaBIZ — Every Shilling Accounted For | POS, Online Store &amp; Madeni Book" />
+    <meta property="og:description" content="3-second offline POS, M-Pesa STK Push, customizable online menu &amp; shop directory, Bluetooth/USB thermal printing, barcode scanning, Madeni book &amp; AI Advisor for Kenyan businesses." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="loading-logo-circular.png" />
+    <meta property="og:url" content="https://duke21-byte.github.io/PangaBiz/" />
+    <meta property="og:site_name" content="pangaBIZ" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:image" content="https://duke21-byte.github.io/PangaBiz/loading-logo-circular.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="pangaBIZ — Digital Shop POS, Online Store &amp; Madeni Book" />
+    <meta name="twitter:description" content="Ring up sales in 3 seconds, publish your online menu, print 58mm/80mm receipts, scan barcodes &amp; track Madeni — built for Kenya." />
+    <meta name="twitter:image" content="https://duke21-byte.github.io/PangaBiz/loading-logo-circular.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "pangaBIZ",
+          "url": "https://duke21-byte.github.io/PangaBiz/",
+          "logo": "https://duke21-byte.github.io/PangaBiz/loading-logo-circular.png",
+          "sameAs": ["https://expensoo-dun.vercel.app/order"]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "pangaBIZ",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Android, Web",
+          "url": "https://duke21-byte.github.io/PangaBiz/",
+          "description": "Offline-first POS, M-Pesa STK Push, customizable online storefront, Bluetooth/USB thermal receipt printing, barcode scanner, Madeni debt book, and AI shop advisor for Kenyan businesses.",
+          "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "KES",
+            "lowPrice": "0",
+            "highPrice": "2499",
+            "offerCount": "4"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does pangaBIZ require daily internet data bundles?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. pangaBIZ stores all transactions, inventory, customer debts, and journal notes directly on your phone. You can record a full day of sales offline and it syncs automatically when connected."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How much does pangaBIZ cost?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Free Starter costs KSh 0 (up to 100 sales/month). Pay-as-you-go is KSh 35/day or KSh 199/week. Standard is KSh 999/month (or KSh 9,990/year) and Multi-Branch is KSh 2,499/month (or KSh 24,990/year)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does pangaBIZ support thermal printers and barcode scanners?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Connect 58mm or 80mm thermal printers via Bluetooth or USB, scan barcodes with your phone camera or USB scanner, and generate printable Code-128 barcode labels from the Hardware Hub."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
     <link rel="shortcut icon" href="favicon.ico">
@@ -258,6 +328,26 @@
         }
 
         /* Footer */
+        .pricing-section { padding: 32px 0 48px; }
+        @media (min-width: 768px) { .pricing-section { padding: 48px 0 64px; } }
+        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 960px) { .pricing-grid { grid-template-columns: repeat(4, 1fr); } }
+        .price-card {
+            background: #fff; border: 1px solid var(--card-border);
+            border-radius: 16px; padding: 22px 20px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .price-card.featured {
+            border: 2px solid var(--brand-green);
+            box-shadow: 0 8px 24px rgba(22, 82, 58, 0.12);
+        }
+        .price-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-green); }
+        .price-name { font-family: var(--heading-font); font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .price-amount { font-family: var(--heading-font); font-size: 26px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+        .price-sub { font-size: 12px; color: var(--text-muted); }
+        .price-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--text-muted); margin-top: 4px; flex: 1; }
+        .price-list li::before { content: "✓ "; color: var(--brand-green); font-weight: 800; }
+
         .site-footer {
             border-top: 1px solid var(--card-border); padding: 32px 0; background: #fff; text-align: center;
             font-size: 13px; color: var(--text-muted);
@@ -282,9 +372,11 @@
             </a>
             <div class="nav-links">
                 <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="https://expensoo-dun.vercel.app/order" target="_blank" rel="noopener">Browse Shops</a>
                 <a href="#how-to-install">Install</a>
                 <a href="#faq">FAQ</a>
-                <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-secondary btn-sm" target="_blank">Sign Up / Sign In</a>
+                <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Sign Up / Sign In</a>
             </div>
         </div>
     </header>
@@ -430,6 +522,97 @@
                         <h4>AI Shop Advisor (Msaidizi)</h4>
                         <p>Ask questions like: <em>Which 3 products gave me the highest margin this week?</em> or <em>How much do customers owe me total?</em> Instant answers backed by your real store ledger.</p>
                     </div>
+
+                    <!-- 10. Online Storefront & Directory -->
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h4>Online Storefront &amp; Shop Directory</h4>
+                        <p>Get your own shareable web store link with custom logo, banner, short item videos, add-ons, opening hours, Google Maps, M-Pesa STK Push checkout &amp; an About Shop page.</p>
+                    </div>
+
+                    <!-- 11. Hardware Hub: Thermal Printer & Barcode -->
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                        </div>
+                        <h4>Thermal Printer &amp; Barcode Hub</h4>
+                        <p>Print 58mm or 80mm receipts over Bluetooth or USB. Scan items with your phone camera or USB scanner, generate SKU barcodes, and print Code-128 label sheets.</p>
+                    </div>
+
+                    <!-- 12. Multi-Branch & Staff Roles -->
+                    <div class="feature-card">
+                        <div class="feature-icon-box">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h4>Multi-Branch &amp; Staff PIN Controls</h4>
+                        <p>Run multiple shops from one HQ dashboard. Issue 4-digit staff PINs so attendants ring up sales without seeing profits, approve big discounts, and transfer stock between branches.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing-section" id="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Simple, Honest Kenyan Pricing</h2>
+                    <p>Start free today. Pay only when your business grows — daily, weekly, monthly, or save 2 months annually.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <span class="price-tag">Free Starter</span>
+                        <div class="price-name">Starter</div>
+                        <div class="price-amount">KSh 0</div>
+                        <div class="price-sub">Up to 100 sales / month</div>
+                        <ul class="price-list">
+                            <li>3-second offline POS</li>
+                            <li>Customer Madeni Book</li>
+                            <li>Daily cash balancing</li>
+                            <li>Local &amp; cloud backup</li>
+                        </ul>
+                        <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Start Free</a>
+                    </div>
+                    <div class="price-card">
+                        <span class="price-tag">Pay As You Go</span>
+                        <div class="price-name">Daily / Weekly</div>
+                        <div class="price-amount">KSh 35<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/day</span></div>
+                        <div class="price-sub">or KSh 199 / week</div>
+                        <ul class="price-list">
+                            <li>Unlimited sales on active days</li>
+                            <li>M-Pesa STK Push ready</li>
+                            <li>AI Shop Advisor access</li>
+                            <li>Zero monthly commitment</li>
+                        </ul>
+                        <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Get Started</a>
+                    </div>
+                    <div class="price-card featured">
+                        <span class="price-tag">Most Popular</span>
+                        <div class="price-name">Standard</div>
+                        <div class="price-amount">KSh 999<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
+                        <div class="price-sub">KSh 9,990 / year (2 months free)</div>
+                        <ul class="price-list">
+                            <li>Unlimited sales &amp; receipts</li>
+                            <li>Online Storefront &amp; About page</li>
+                            <li>Thermal printer &amp; barcode hub</li>
+                            <li>M-Pesa STK Push &amp; AI Advisor</li>
+                        </ul>
+                        <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Upgrade to Standard</a>
+                    </div>
+                    <div class="price-card">
+                        <span class="price-tag">Scale Up</span>
+                        <div class="price-name">Multi-Branch</div>
+                        <div class="price-amount">KSh 2,499<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
+                        <div class="price-sub">KSh 24,990 / year (2 months free)</div>
+                        <ul class="price-list">
+                            <li>Multiple shops &amp; HQ dashboard</li>
+                            <li>Staff PINs &amp; role separation</li>
+                            <li>Discount/expense approvals</li>
+                            <li>Inter-branch stock transfers</li>
+                        </ul>
+                        <a href="https://expensoo-dun.vercel.app/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Choose Multi-Branch</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -558,9 +741,10 @@
             </div>
             <p>&copy; 2026 pangaBIZ. Every Shilling Accounted For. Made with pride in Kenya.</p>
             <div class="footer-links">
+                <a href="https://expensoo-dun.vercel.app/order" target="_blank" rel="noopener">Browse Live Shops</a>
                 <a href="PRIVACY.md">Privacy Policy (KDPA 2019)</a>
                 <a href="TERMS.md">Terms of Service</a>
-                <a href="https://wa.me/254758596269" target="_blank">WhatsApp Support</a>
+                <a href="https://wa.me/254758596269" target="_blank" rel="noopener">WhatsApp Support</a>
             </div>
         </div>
     </footer>

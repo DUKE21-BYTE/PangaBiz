@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duke21-byte.github.io/PangaBiz/sitemap.xml
