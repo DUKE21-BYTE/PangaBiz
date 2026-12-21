@@ -348,6 +348,20 @@
         .price-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--text-muted); margin-top: 4px; flex: 1; }
         .price-list li::before { content: "✓ "; color: var(--brand-green); font-weight: 800; }
 
+        /* Cookie Notice */
+        .cookie-banner {
+            position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 80;
+            max-width: 560px; margin: 0 auto;
+            background: #fff; border: 1px solid var(--card-border);
+            border-radius: 16px; padding: 14px 16px;
+            box-shadow: 0 12px 32px rgba(43, 38, 34, 0.14);
+            display: none; align-items: center; justify-content: space-between; gap: 12px;
+            flex-wrap: wrap;
+        }
+        .cookie-banner.show { display: flex; }
+        .cookie-banner p { font-size: 12px; color: var(--text-muted); line-height: 1.45; flex: 1; min-width: 220px; }
+        .cookie-banner a { color: var(--brand-green); font-weight: 700; text-decoration: underline; }
+
         .site-footer {
             border-top: 1px solid var(--card-border); padding: 32px 0; background: #fff; text-align: center;
             font-size: 13px; color: var(--text-muted);
@@ -775,7 +789,30 @@
         </div>
     </footer>
 
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Essential cookies notice">
+        <p>
+            pangaBIZ uses essential cookies only to remember your preferences and keep core site features working securely. No ad tracking or data selling.
+            <a href="PRIVACY.md">Privacy Policy</a>
+        </p>
+        <button type="button" class="btn btn-primary btn-sm" id="acceptCookiesBtn">Accept Essential</button>
+    </div>
+
     <script>
+        // Essential cookie notice (KDPA 2019 friendly, first-party only)
+        (function initCookieBanner() {
+            const cookieName = 'pbz_essential_consent=1';
+            if (document.cookie.includes(cookieName)) return;
+            const banner = document.getElementById('cookieBanner');
+            const btn = document.getElementById('acceptCookiesBtn');
+            if (!banner || !btn) return;
+            banner.classList.add('show');
+            btn.addEventListener('click', function () {
+                const secure = location.protocol === 'https:' ? '; Secure' : '';
+                document.cookie = 'pbz_essential_consent=1; Max-Age=31536000; Path=/; SameSite=Lax' + secure;
+                banner.classList.remove('show');
+            });
+        })();
+
         // Dynamic Release Download Counter Script
         (async function checkReleaseStats() {
             try {
