@@ -109,7 +109,7 @@
     <link rel="apple-touch-icon" href="favicon-circle.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-base: #F8F4EE;
@@ -450,6 +450,38 @@
                     <span id="downloadCounter">Verified Android APK • Free Sideload • 100% Offline Ready</span>
                 </div>
 
+                <!-- 1. Lightweight Zero-Image Phone Preview (POS + Wallet Split) -->
+                <div style="margin:26px auto 0;max-width:520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;text-align:left;">
+                    <div style="background:#fff;border:1px solid var(--card-border);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(22,82,58,0.06);">
+                        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--brand-green);margin-bottom:8px;">3-Second POS Counter</div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--card-border);"><span>Plain Fries</span><strong>KES 120</strong></div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--card-border);"><span>Chips Masala</span><strong>KES 200</strong></div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;color:var(--brand-green);font-weight:700;"><span>M-Pesa · Offline Ready</span><span>+ Paid</span></div>
+                    </div>
+                    <div style="background:#fff;border:1px solid var(--card-border);border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(22,82,58,0.06);">
+                        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#B45309;margin-bottom:8px;">pangaBIZ Wallet Split</div>
+                        <div style="font-size:12px;display:flex;justify-content:space-between;margin-bottom:4px;"><span>Stock (40%)</span><strong>40%</strong></div>
+                        <div style="height:6px;border-radius:99px;background:#EAE3D7;margin-bottom:8px;"><div style="width:40%;height:100%;border-radius:99px;background:var(--brand-green);"></div></div>
+                        <div style="font-size:12px;display:flex;justify-content:space-between;margin-bottom:4px;"><span>Ops (25%) · Savings (15%)</span><strong>40%</strong></div>
+                        <div style="height:6px;border-radius:99px;background:#EAE3D7;margin-bottom:8px;"><div style="width:40%;height:100%;border-radius:99px;background:#2F855A;"></div></div>
+                        <div style="font-size:12px;display:flex;justify-content:space-between;"><span>Personal (20%)</span><strong style="color:#B45309;">20%</strong></div>
+                    </div>
+                </div>
+
+                <!-- 2. Founder Story Strip -->
+                <div style="margin:20px auto 0;max-width:600px;background:#E6F0EB;border:1px solid #C4DBD0;border-radius:16px;padding:14px 18px;text-align:left;">
+                    <p style="font-size:13px;line-height:1.55;color:var(--text-main);">
+                        <strong>“I started Fries by Kamau with an exercise book.</strong> My totals were wrong, personal money mixed with stock money, and slow days left blank pages. I built pangaBIZ so you keep the freedom of the notebook — with the accuracy of a POS.”
+                    </p>
+                </div>
+
+                <!-- 6. Real Social Proof Strip -->
+                <div style="margin:14px auto 0;max-width:600px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--text-muted);">
+                    <span>Live right now:</span>
+                    <a href="https://app.pangabiz.co.ke/order" target="_blank" rel="noopener" style="font-weight:700;color:var(--brand-green);background:#fff;border:1px solid var(--card-border);padding:4px 10px;border-radius:999px;text-decoration:none;">Fries by Kamau ↗</a>
+                    <a href="https://app.pangabiz.co.ke/order" target="_blank" rel="noopener" style="font-weight:600;color:var(--text-muted);text-decoration:underline;">Browse live shops</a>
+                </div>
+
                 <!-- Installation Guide Box -->
                 <div class="guide-box" id="how-to-install">
                     <h3>3 Steps to Install on Android</h3>
@@ -506,112 +538,58 @@
                 </div>
 
                 <div class="feature-grid">
-                    <!-- 1. 3-Second POS -->
+                    <!-- 1. 3-Second Offline POS -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                         </div>
-                        <h4>3-Second POS Counter</h4>
-                        <p>One-tap sales ringing for catalog products plus quick untracked entries (e.g. <em>Chai KES 30</em>). Checkout via Cash, M-Pesa, or Credit without slowing down customer lines.</p>
+                        <h4>3-Second Offline POS Counter</h4>
+                        <p>One-tap sales for menu items or quick KES entries. Works with zero internet bundles, reconciles Cash vs. M-Pesa, and syncs automatically when back online.</p>
                     </div>
 
-                    <!-- 2. Customer Madeni Book -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="14" y2="10"/></svg>
-                        </div>
-                        <h4>Customer Debt Book (Madeni)</h4>
-                        <p>Record customer names, phone numbers, and items taken on credit. Track partial repayments over time and generate polite WhatsApp payment reminders with one tap.</p>
-                    </div>
-
-                    <!-- 3. Supplier Credit Ledger -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                        </div>
-                        <h4>Supplier Credit Ledger</h4>
-                        <p>Keep track of delivery invoices, stock delivered on credit, outstanding supplier balances, and scheduled payment dates so your supply never stops.</p>
-                    </div>
-
-                    <!-- 4. Cash Float & Reconciliation -->
+                    <!-- 2. pangaBIZ Wallet -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
                         </div>
-                        <h4>Cash Float & Evening Reconciliation</h4>
-                        <p>Record morning cash float in your drawer. At day close, count physical cash; the system automatically calculates if your till is balanced, over, or short.</p>
+                        <h4>pangaBIZ Wallet (40/25/15/20)</h4>
+                        <p>Stop personal spending from eating stock money. Split every shilling into Stock, Operations, Savings &amp; Personal — with real-balance checks and custom percentages.</p>
                     </div>
 
-                    <!-- 5. Expense Payouts -->
+                    <!-- 3. Madeni & Supplier Ledger -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="m14 14-2 2-2-2"/></svg>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="14" y2="10"/></svg>
                         </div>
-                        <h4>Direct Store Expense Payouts</h4>
-                        <p>Record small payouts straight from the cash drawer (bread delivery, electricity tokens, council fee). Every coin taken out is matched against sales.</p>
+                        <h4>Madeni &amp; Supplier Credit Book</h4>
+                        <p>Track customer debts, partial repayments, and supplier balances in one place — with one-tap polite WhatsApp reminders.</p>
                     </div>
 
-                    <!-- 6. Offline-First Storage -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                        </div>
-                        <h4>100% Offline-First Storage</h4>
-                        <p>No bundles or internet required. All sales, debts, expenses, and inventory are stored locally on your device and automatically sync when online.</p>
-                    </div>
-
-                    <!-- 7. Real-Time Stock & Low-Stock Alerts -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-                        </div>
-                        <h4>Real-Time Stock & Expiry Alerts</h4>
-                        <p>Instant inventory deductions as items are sold. Automatic visual warnings when items hit their minimum reorder point or near expiry dates.</p>
-                    </div>
-
-                    <!-- 8. Voice Daily Business Notebook -->
+                    <!-- 4. Voice Notebook & Ask Your Notebook -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
                         </div>
-                        <h4>Voice Business Notebook &amp; Closed Days</h4>
-                        <p>Speak in Sheng, Swahili, or English to log notes, supplier deals, and one-tap draft expenses. Record closed days too (no stock, no orders, rest) so your averages stay honest.</p>
+                        <h4>Voice Notebook &amp; Ask Your Notebook</h4>
+                        <p>Speak in Sheng, Swahili, or English to log notes and draft expenses. Record closed days too, and ask AI questions backed strictly by your real records.</p>
                     </div>
 
-                    <!-- 9. Ask Your Notebook AI -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                        </div>
-                        <h4>Ask Your Notebook &amp; pangaBIZ Wallet</h4>
-                        <p>Split every shilling into Stock (40%), Ops (25%), Savings (15%) &amp; Personal (20%)—customizable to your goals. Ask your notebook for instant answers backed by your real records.</p>
-                    </div>
-
-                    <!-- 10. Online Storefront & Directory -->
+                    <!-- 5. Online Storefront & Hardware -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                         </div>
-                        <h4>Online Storefront &amp; Shop Directory</h4>
-                        <p>Get your own shareable web store link with custom logo, banner, short item videos, add-ons, opening hours, Google Maps, M-Pesa STK Push checkout &amp; an About Shop page.</p>
+                        <h4>Online Menu, STK Push &amp; Thermal Printer</h4>
+                        <p>Share an installable storefront with photos, short videos, Google Maps &amp; M-Pesa STK Push. Print 58mm/80mm Bluetooth/USB receipts and Code-128 barcodes.</p>
                     </div>
 
-                    <!-- 11. Hardware Hub: Thermal Printer & Barcode -->
-                    <div class="feature-card">
-                        <div class="feature-icon-box">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                        </div>
-                        <h4>Thermal Printer &amp; Barcode Hub</h4>
-                        <p>Print 58mm or 80mm receipts over Bluetooth or USB. Scan items with your phone camera or USB scanner, generate SKU barcodes, and print Code-128 label sheets.</p>
-                    </div>
-
-                    <!-- 12. Multi-Branch & Staff Roles -->
+                    <!-- 6. Multi-Branch & Staff PINs -->
                     <div class="feature-card">
                         <div class="feature-icon-box">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         </div>
                         <h4>Multi-Branch &amp; Staff PIN Controls</h4>
-                        <p>Run multiple shops from one HQ dashboard. Issue 4-digit staff PINs so attendants ring up sales without seeing profits, approve big discounts, and transfer stock between branches.</p>
+                        <p>Manage multiple shops from one HQ dashboard. Give cashiers 4-digit PINs without exposing profit margins, approve discounts, and transfer stock.</p>
                     </div>
                 </div>
             </div>
@@ -813,15 +791,36 @@
         </div>
     </footer>
 
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Essential cookies notice">
-        <p>
-            pangaBIZ uses essential cookies only to remember your preferences and keep core site features working securely. No ad tracking or data selling.
-            <a href="PRIVACY.md">Privacy Policy</a>
+    <!-- 7. Compact Cookie Banner (never blocks small screens) -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Essential cookies notice" style="padding:10px 14px;gap:10px;border-radius:14px;">
+        <p style="font-size:11.5px;min-width:0;margin:0;">
+            Essential cookies only — no ad tracking. <a href="PRIVACY.md">Privacy</a>
         </p>
-        <button type="button" class="btn btn-primary btn-sm" id="acceptCookiesBtn">Accept Essential</button>
+        <button type="button" class="btn btn-primary btn-sm" id="acceptCookiesBtn" style="white-space:nowrap;padding:6px 12px;">Accept</button>
+    </div>
+
+    <!-- 4. Sticky Mobile CTA Bar (appears after scrolling past hero) -->
+    <div id="mobileStickyCta" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(248,244,238,0.96);backdrop-filter:blur(8px);border-top:1px solid var(--card-border);padding:8px 12px;gap:8px;justify-content:center;">
+        <a href="https://app.pangabiz.co.ke/signup" class="btn btn-secondary btn-sm" style="flex:1;max-width:190px;text-align:center;" target="_blank" rel="noopener">Start Free</a>
+        <a href="https://github.com/DUKE21-BYTE/PangaBiz/releases/latest/download/pangabiz.apk" class="btn btn-primary btn-sm" style="flex:1;max-width:190px;text-align:center;">Download APK</a>
     </div>
 
     <script>
+        // 3. Pricing quick focus pills (Daily / Weekly vs Monthly / Yearly)
+        (function initMobileSticky() {
+            const bar = document.getElementById('mobileStickyCta');
+            if (!bar) return;
+            const update = () => {
+                const isMobile = window.innerWidth < 768;
+                const scrolled = window.scrollY > 420;
+                const cookieOpen = document.getElementById('cookieBanner')?.classList.contains('show');
+                bar.style.display = (isMobile && scrolled && !cookieOpen) ? 'flex' : 'none';
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            document.getElementById('acceptCookiesBtn')?.addEventListener('click', () => setTimeout(update, 50));
+            update();
+        })();
         // Essential cookie notice (KDPA 2019 friendly, first-party only)
         (function initCookieBanner() {
             const cookieName = 'pbz_essential_consent=1';
