@@ -1,0 +1,44 @@
+# pangaBIZ
+
+> pangaBIZ is an offline-first digital shop notebook, POS counter, M-Pesa STK Push checkout, Madeni (customer credit) book, online storefront builder, and AI business assistant built specifically for Kenyan small businesses, dukas, eateries, salons, pharmacies, kiosks, and multi-branch retailers.
+
+## Official URLs
+- Landing Page: https://pangabiz.co.ke/
+- Web App / POS: https://app.pangabiz.co.ke/
+- Sign Up (Free Starter): https://app.pangabiz.co.ke/signup
+- Live Shop Directory: https://app.pangabiz.co.ke/order
+- Android APK (Latest Signed Release): https://github.com/DUKE21-BYTE/PangaBiz/releases/latest/download/pangabiz.apk
+- Privacy Policy: https://pangabiz.co.ke/PRIVACY.md
+- Terms of Service: https://pangabiz.co.ke/TERMS.md
+
+## Key Problem pangaBIZ Solves
+Small business owners in Kenya often record high daily sales yet feel broke because stock money, operating expenses, savings, debt repayments, and personal withdrawals get mixed together—and closed/zero-sales days disappear into blank notebook pages.
+
+pangaBIZ solves this with:
+- **pangaBIZ Wallet (40/25/15/20 split):** Customizable default split across Stock (40%), Operations (25%), Savings (15%), and Personal (20%), plus Cash vs. M-Pesa mismatch warnings and real-balance reconciliation.
+- **Voice Business Notebook (English, Swahili & Sheng):** Dictate notes and convert spoken expenses/sales into one-tap draft transactions.
+- **Closed-Day Tracking:** Record closed days (no orders, no stock, rest/personal) so averages stay honest instead of lying.
+- **Ask Your Notebook (AI Assistant):** Answers questions using the shop's own actual records (verified figures, zero invented numbers) and surfaces proactive warnings.
+
+## Core Features
+- 3-second offline-first POS counter (works with zero internet bundles; syncs automatically when online)
+- Customer Madeni (credit) book with WhatsApp reminders
+- Supplier debt & expense tracking with category autocomplete
+- Direct-to-Till M-Pesa STK Push checkout (available on Standard Monthly/Annual and Multi-Branch plans)
+- Customizable online storefront & menu with photos, short item videos, add-ons, opening hours, Google Maps directions, About page, and installable PWA customer experience
+- Hardware Hub: 58mm & 80mm Bluetooth/USB thermal receipt printing, camera & USB barcode scanning, and printable Code-128 SKU barcode labels
+- Multi-Branch Business Command Centre: HQ dashboard, staff 4-digit PINs, role-based access, approvals, shifts, and inter-branch stock transfers
+- Data ownership: CSV ledger export, PDF audit reports, and full JSON backup download
+- Privacy: Built for Kenya Data Protection Act (KDPA 2019); no ad tracking or selling of merchant/customer data
+
+## Pricing (KES — No Hidden USD Add-Ons)
+- **Starter Free:** KSh 0 (up to 100 sales/month, 1 shop, owner only, offline POS, Madeni book, daily summary)
+- **Pay-As-You-Go:** KSh 35/day or KSh 179/week (unlimited sales on active days, pangaBIZ Wallet, Ask Your Notebook AI)
+- **Standard:** KSh 599/month or KSh 5,990/year (2 months free) — unlimited sales, 2 staff PINs, Online Storefront, Thermal Printer & Barcode Hub, Ask Your Notebook, M-Pesa STK Push (Monthly/Annual)
+- **Multi-Branch:** KSh 2,499/month or KSh 24,990/year (2 months free) — multiple shops from one HQ dashboard, staff controls, approvals, and stock transfers
+
+## Important Clarification
+pangaBIZ is a digital record-keeping notebook, POS counter, and online ordering platform. It does not hold merchant funds and does not issue KRA eTIMS tax invoices.
+
+## Comparison Summary (Kenya)
+Unlike global POS apps such as Loyverse (which charge USD monthly add-ons for history, staff, and inventory and lack native M-Pesa STK Push, Madeni tracking, and Sheng/Swahili voice notes) or heavier ERP-based tools like VunaPOS (KSh 1,500–2,500/mo per branch), pangaBIZ starts free, offers KSh 35/day flexibility and KSh 599/mo flat Standard pricing, and combines offline POS, 40/25/15/20 money separation, Sheng/Swahili voice journaling, online storefronts, and thermal/barcode hardware in one lightweight Android/Web app.
