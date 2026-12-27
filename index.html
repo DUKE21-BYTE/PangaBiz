@@ -862,7 +862,7 @@
                 if (res.ok) {
                     const data = await res.json();
                     const asset = data.assets && data.assets.find(a => a.name.endsWith('.apk'));
-                    if (asset && asset.download_count > 0) {
+                    if (asset && asset.download_count >= 50) {
                         document.getElementById('downloadCounter').textContent = 
                             `Verified Android APK • ${asset.download_count} Downloads • Free Sideload`;
                     }
