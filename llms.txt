@@ -15,7 +15,7 @@
 Small business owners in Kenya often record high daily sales yet feel broke because stock money, operating expenses, savings, debt repayments, and personal withdrawals get mixed together—and closed/zero-sales days disappear into blank notebook pages.
 
 pangaBIZ solves this with:
-- **pangaBIZ Wallet (40/25/15/20 split):** Customizable default split across Stock (40%), Operations (25%), Savings (15%), and Personal (20%), plus Cash vs. M-Pesa mismatch warnings and real-balance reconciliation.
+- **Budget & Money Split (example 40/25/15/20 split):** Customizable planning split across Stock (40%), Ops (25%), Savings (15%), and Personal (20%), plus Cash vs. M-Pesa mismatch warnings and real-balance reconciliation. Does not hold merchant funds.
 - **Voice Business Notebook (English, Swahili & Sheng):** Dictate notes and convert spoken expenses/sales into one-tap draft transactions.
 - **Closed-Day Tracking:** Record closed days (no orders, no stock, rest/personal) so averages stay honest instead of lying.
 - **Ask Your Notebook (AI Assistant):** Answers questions using the shop's own actual records (verified figures, zero invented numbers) and surfaces proactive warnings.
