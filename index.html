@@ -1026,10 +1026,10 @@
                 <div class="contact-card">
                     <div class="section-header" style="margin-bottom:16px;">
                         <h2 style="font-size:22px;">Have a question? Ask us.</h2>
-                        <p style="font-size:13.5px;">Get an instant answer by email and on-screen — Dennis gets a copy too.</p>
+                        <p style="font-size:13.5px;">Send us your question — you&rsquo;ll receive a response by email.</p>
                     </div>
                     <form id="contactForm" class="contact-grid">
-                        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <input type="text" name="pbz_hp_note" class="hp-field" tabindex="-1" autocomplete="new-password" aria-hidden="true">
                         <div class="contact-grid contact-grid-2">
                             <input class="contact-input" type="text" name="name" placeholder="Your name *" required maxlength="100">
                             <input class="contact-input" type="email" name="email" placeholder="Your email *" required maxlength="160">
@@ -1119,7 +1119,7 @@
                     phone: String(fd.get('phone') || ''),
                     businessType: String(fd.get('businessType') || ''),
                     message: String(fd.get('message') || ''),
-                    website: String(fd.get('website') || ''),
+                    pbz_hp_note: String(fd.get('pbz_hp_note') || ''),
                 };
                 try {
                     const res = await fetch('https://app.pangabiz.co.ke/api/contact', {
@@ -1132,12 +1132,12 @@
                     if (res.ok && data.success) {
                         out.style.background = '#E6F0EB';
                         out.style.borderColor = '#C4DBD0';
-                        out.textContent = '';
-                        const heading = document.createElement('strong');
-                        heading.textContent = 'Instant reply (also emailed to you): ';
-                        out.appendChild(heading);
-                        out.appendChild(document.createTextNode(String(data.reply || 'Thanks! We received your message.')));
+                        out.textContent = "Thank you for your inquiry. You'll get a response sent to your email.";
                         form.reset();
+                        setTimeout(() => {
+                            out.style.display = 'none';
+                            out.textContent = '';
+                        }, 6000);
                     } else {
                         out.style.background = '#FEF2F2';
                         out.style.borderColor = '#FECACA';
