@@ -1066,7 +1066,7 @@
                             <input class="contact-input" type="text" name="contact" placeholder="Email or WhatsApp number *" required maxlength="160">
                         </div>
                         <input class="contact-input" type="text" name="businessType" placeholder="Business type (optional — e.g. Duka, Salon, Lash Tech, Laundry)" maxlength="80">
-                        <div id="contactTurnstile" style="display:flex;justify-content:center;min-height:0;"></div>
+                        <div id="contactTurnstile" style="width:100%;min-height:65px;display:block;overflow:visible;margin:2px 0;"></div>
                         <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="justify-content:center;">Get my answer</button>
                         <p style="font-size:11.5px;color:var(--text-muted);text-align:center;margin:2px 0 0;">We&rsquo;ll save your details and may contact you about pangaBIZ.</p>
                     </form>
@@ -1136,7 +1136,7 @@
         <a href="https://app.pangabiz.co.ke/signup" class="btn btn-primary btn-sm" style="width:100%;max-width:340px;justify-content:center;text-align:center;" target="_blank" rel="noopener">Start Free</a>
     </div>
 
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=onPbzTurnstileLoad" async defer></script>
     <script>
         // Lead question form -> save lead -> AI answer on screen (email only for pangaBIZ questions)
         (function initContactForm() {
@@ -1156,11 +1156,13 @@
                     sitekey: TURNSTILE_SITE_KEY,
                     action: 'contact',
                     theme: 'light',
+                    size: 'flexible',
                     callback: (tok) => { tsToken = tok || ''; },
                     'expired-callback': () => { tsToken = ''; },
                     'error-callback': () => { tsToken = ''; },
                 });
             }
+            window.onPbzTurnstileLoad = renderContactTurnstile;
             if (window.turnstile) renderContactTurnstile();
             else window.addEventListener('load', renderContactTurnstile, { once: true });
 
