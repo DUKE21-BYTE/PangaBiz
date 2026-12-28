@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pangaBIZ</title>
+  <link rel="icon" type="image/png" href="/favicon-circle.png?v=2" />
+  <script>
+    // Seamlessly forward /go/<shop-slug> to /go/?s=<shop-slug> on GitHub Pages
+    (function () {
+      var m = window.location.pathname.match(/^\/go\/([^\/]+)\/?$/i);
+      if (m && m[1]) {
+        var slug = encodeURIComponent(decodeURIComponent(m[1]));
+        window.location.replace("/go/?s=" + slug);
+      }
+    })();
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff8f0;
+      color: #1c1917;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    a {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #16523a;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div>
+    <h1>Page not found</h1>
+    <p>Let&rsquo;s take you back to pangaBIZ.</p>
+    <a href="https://pangabiz.co.ke">Go to pangabiz.co.ke</a>
+  </div>
+</body>
+
+</html>

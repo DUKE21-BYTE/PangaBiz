@@ -426,19 +426,71 @@
         @media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
         @media (min-width: 960px) { .pricing-grid { grid-template-columns: repeat(4, 1fr); } }
         .price-card {
-            background: #fff; border: 1px solid var(--card-border);
+            background: #fff; border: 1.5px solid var(--card-border);
             border-radius: 14px; padding: 12px 11px; display: flex; flex-direction: column; gap: 6px;
+            cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+            position: relative;
         }
+        .price-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28, 25, 23, 0.08); }
         @media (min-width: 640px) { .price-card { border-radius: 16px; padding: 22px 20px; gap: 10px; } }
         .price-card.featured {
-            background: #F2F8F4;
-            border: 2px solid var(--brand-green);
-            box-shadow: 0 8px 24px rgba(22, 82, 58, 0.18);
+            background: #F6FAF7;
+            border: 1.5px solid rgba(22, 82, 58, 0.45);
         }
-        .price-card.featured .price-tag {
-            background: var(--brand-green);
-            color: #fff;
-            border-color: var(--brand-green);
+        .price-card.selected {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(22, 82, 58, 0.16);
+        }
+        .price-card.selected[data-plan="starter"] {
+            background: #FFF6EB; border: 2px solid #E67A15;
+            box-shadow: 0 12px 28px rgba(230, 122, 21, 0.18);
+        }
+        .price-card.selected[data-plan="starter"] .price-tag { background: #E67A15; color: #fff; }
+        .price-card.selected[data-plan="starter"] .btn { background: #E67A15; color: #fff; border-color: #E67A15; }
+        .price-card.selected[data-plan="daily"] {
+            background: #FEF9E7; border: 2px solid #B7791F;
+            box-shadow: 0 12px 28px rgba(183, 121, 31, 0.18);
+        }
+        .price-card.selected[data-plan="daily"] .price-tag { background: #B7791F; color: #fff; }
+        .price-card.selected[data-plan="daily"] .btn { background: #B7791F; color: #fff; border-color: #B7791F; }
+        .price-card.selected[data-plan="standard"] {
+            background: #E8F4EE; border: 2px solid var(--brand-green);
+            box-shadow: 0 12px 28px rgba(22, 82, 58, 0.22);
+        }
+        .price-card.selected[data-plan="standard"] .price-tag { background: var(--brand-green); color: #fff; }
+        .price-card.selected[data-plan="standard"] .btn { background: var(--brand-green); color: #fff; border-color: var(--brand-green); }
+        .price-card.selected[data-plan="multibranch"] {
+            background: #E6F4F4; border: 2px solid #0F5257;
+            box-shadow: 0 12px 28px rgba(15, 82, 87, 0.22);
+        }
+        .price-card.selected[data-plan="multibranch"] .price-tag { background: #0F5257; color: #fff; }
+        .price-card.selected[data-plan="multibranch"] .btn { background: #0F5257; color: #fff; border-color: #0F5257; }
+        .price-card.selected .price-tag {
+            align-self: flex-start; padding: 3px 9px; border-radius: 999px;
+        }
+        .billing-toggle {
+            display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+            border-radius: 999px; background: #F1EAE1; border: 1px solid var(--card-border);
+            margin: 14px auto 0;
+        }
+        .billing-toggle button {
+            border: 0; background: transparent; padding: 7px 14px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+        .billing-toggle button.active { background: var(--brand-green); color: #fff; }
+        .selected-plan-bar {
+            margin-top: 16px; padding: 14px 18px; border-radius: 16px;
+            background: #E8F4EE; border: 1.5px solid var(--brand-green);
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .selected-plan-bar .sp-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+        .selected-plan-bar .sp-sub { font-size: 12px; color: var(--text-muted); }
+        .reveal-on-scroll { opacity: 0; transform: translateY(16px); transition: opacity 0.45s ease, transform 0.45s ease; }
+        .reveal-on-scroll.revealed { opacity: 1; transform: translateY(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
         }
         @media (max-width: 639px) {
             .price-card .price-name { font-size: 14px; }
@@ -784,10 +836,14 @@
             <div class="container">
                 <div class="section-header">
                     <h2>Simple, Honest Kenyan Pricing</h2>
-                    <p>Start free today. Pay only when your business grows — daily, weekly, monthly, or save 2 months annually.</p>
+                    <p>Tap any plan to compare. Start free today — pay daily, weekly, monthly, or save 2 months annually.</p>
+                    <div class="billing-toggle" role="group" aria-label="Billing cycle">
+                        <button type="button" class="active" data-billing="monthly">Monthly</button>
+                        <button type="button" data-billing="annual">Yearly (Save 2 mo)</button>
+                    </div>
                 </div>
-                <div class="pricing-grid">
-                    <div class="price-card">
+                <div class="pricing-grid" id="pricingGrid">
+                    <div class="price-card" data-plan="starter" data-label="Starter" data-color="#E67A15" data-bg="#FFF6EB" data-monthly="KSh 0" data-annual="KSh 0" data-sub-m="Up to 100 sales / month" data-sub-a="Up to 100 sales / month" role="button" tabindex="0" aria-pressed="false">
                         <span class="price-tag">Free Starter</span>
                         <div class="price-name">Starter</div>
                         <div class="price-amount">KSh 0</div>
@@ -800,37 +856,37 @@
                         </ul>
                         <a href="https://app.pangabiz.co.ke/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Start Free</a>
                     </div>
-                    <div class="price-card">
+                    <div class="price-card" data-plan="daily" data-label="Daily / Weekly" data-color="#B7791F" data-bg="#FEF9E7" data-monthly="KSh 35/day" data-annual="KSh 179/week" data-sub-m="or KSh 179 / week" data-sub-a="or KSh 35 / day pass" role="button" tabindex="0" aria-pressed="false">
                         <span class="price-tag">Pay As You Go</span>
                         <div class="price-name">Daily / Weekly</div>
                         <div class="price-amount">KSh 35<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/day</span></div>
                         <div class="price-sub">or KSh 179 / week</div>
                         <ul class="price-list">
                             <li>Unlimited sales on active days</li>
-                            <li>pangaBIZ Wallet (40/25/15/20 split)</li>
+                            <li>Budget &amp; Money Split (40/25/15/20)</li>
                             <li>Ask Your Notebook AI access</li>
                             <li>Zero monthly commitment</li>
                         </ul>
                         <a href="https://app.pangabiz.co.ke/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Get Started</a>
                     </div>
-                    <div class="price-card featured">
+                    <div class="price-card featured selected" data-plan="standard" data-label="Standard" data-color="#16523A" data-bg="#E8F4EE" data-monthly="KSh 599/mo" data-annual="KSh 5,990/yr" data-sub-m="KSh 5,990 / year (2 months free)" data-sub-a="Equivalent to KSh 499 / month" role="button" tabindex="0" aria-pressed="true">
                         <span class="price-tag">Most Popular</span>
                         <div class="price-name">Standard</div>
-                        <div class="price-amount">KSh 599<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
-                        <div class="price-sub">KSh 5,990 / year (2 months free)</div>
+                        <div class="price-amount" data-price-m="KSh 599&lt;span style=&quot;font-size:14px;font-weight:600;color:var(--text-muted)&quot;&gt;/mo&lt;/span&gt;" data-price-a="KSh 5,990&lt;span style=&quot;font-size:14px;font-weight:600;color:var(--text-muted)&quot;&gt;/yr&lt;/span&gt;">KSh 599<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
+                        <div class="price-sub" data-sub-el>KSh 5,990 / year (2 months free)</div>
                         <ul class="price-list">
                             <li>Unlimited sales &amp; receipts</li>
-                            <li>Online Storefront &amp; About page</li>
+                            <li>Online Storefront &amp; Link Page</li>
                             <li>Thermal printer &amp; barcode hub</li>
-                            <li>M-Pesa STK Push &amp; Ask Your Notebook</li>
+                            <li>M-Pesa STK Push &amp; AI Advisor</li>
                         </ul>
                         <a href="https://app.pangabiz.co.ke/signup" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Upgrade to Standard</a>
                     </div>
-                    <div class="price-card">
+                    <div class="price-card" data-plan="multibranch" data-label="Multi-Branch" data-color="#0F5257" data-bg="#E6F4F4" data-monthly="KSh 2,499/mo" data-annual="KSh 24,990/yr" data-sub-m="KSh 24,990 / year (2 months free)" data-sub-a="Equivalent to KSh 2,082 / month" role="button" tabindex="0" aria-pressed="false">
                         <span class="price-tag">Scale Up</span>
                         <div class="price-name">Multi-Branch</div>
-                        <div class="price-amount">KSh 2,499<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
-                        <div class="price-sub">KSh 24,990 / year (2 months free)</div>
+                        <div class="price-amount" data-price-m="KSh 2,499&lt;span style=&quot;font-size:14px;font-weight:600;color:var(--text-muted)&quot;&gt;/mo&lt;/span&gt;" data-price-a="KSh 24,990&lt;span style=&quot;font-size:14px;font-weight:600;color:var(--text-muted)&quot;&gt;/yr&lt;/span&gt;">KSh 2,499<span style="font-size:14px;font-weight:600;color:var(--text-muted)">/mo</span></div>
+                        <div class="price-sub" data-sub-el>KSh 24,990 / year (2 months free)</div>
                         <ul class="price-list">
                             <li>Multiple shops &amp; HQ dashboard</li>
                             <li>Staff PINs &amp; role separation</li>
@@ -839,6 +895,13 @@
                         </ul>
                         <a href="https://app.pangabiz.co.ke/signup" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Choose Multi-Branch</a>
                     </div>
+                </div>
+                <div class="selected-plan-bar" id="selectedPlanBar">
+                    <div>
+                        <div class="sp-title" id="spTitle">Selected: Standard — KSh 599/mo</div>
+                        <div class="sp-sub" id="spSub">KSh 5,990 / year (2 months free) · Switch plans anytime inside the app.</div>
+                    </div>
+                    <a href="https://app.pangabiz.co.ke/signup" id="spCta" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Start with Standard &rarr;</a>
                 </div>
             </div>
         </section>
@@ -1092,6 +1155,113 @@
                     btn.disabled = false;
                     btn.textContent = 'Send Question';
                 }
+            });
+        })();
+
+        // Interactive pricing card selection + billing toggle + smooth color transition
+        (function initPricingInteractivity() {
+            const grid = document.getElementById('pricingGrid');
+            const bar = document.getElementById('selectedPlanBar');
+            const spTitle = document.getElementById('spTitle');
+            const spSub = document.getElementById('spSub');
+            const spCta = document.getElementById('spCta');
+            const billingBtns = document.querySelectorAll('.billing-toggle button[data-billing]');
+            if (!grid || !bar || !spTitle || !spSub || !spCta) return;
+
+            const cards = Array.from(grid.querySelectorAll('.price-card[data-plan]'));
+            let billing = 'monthly';
+            let activeCard = cards.find((c) => c.classList.contains('selected')) || cards[2] || cards[0];
+
+            function renderSummary() {
+                if (!activeCard) return;
+                const label = activeCard.getAttribute('data-label') || 'Plan';
+                const color = activeCard.getAttribute('data-color') || '#16523A';
+                const bg = activeCard.getAttribute('data-bg') || '#E8F4EE';
+                const price = activeCard.getAttribute(billing === 'annual' ? 'data-annual' : 'data-monthly') || '';
+                const sub = activeCard.getAttribute(billing === 'annual' ? 'data-sub-a' : 'data-sub-m') || '';
+                bar.style.backgroundColor = bg;
+                bar.style.borderColor = color;
+                spTitle.textContent = `Selected: ${label} — ${price}`;
+                spSub.textContent = `${sub} · Switch plans anytime inside the app.`;
+                spCta.textContent = label === 'Starter' ? 'Start Free →' : `Start with ${label} →`;
+                spCta.style.backgroundColor = color;
+                spCta.style.borderColor = color;
+            }
+
+            function selectCard(card) {
+                activeCard = card;
+                cards.forEach((c) => {
+                    const isSel = c === card;
+                    c.classList.toggle('selected', isSel);
+                    c.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+                });
+                renderSummary();
+            }
+
+            cards.forEach((card) => {
+                card.addEventListener('click', (e) => {
+                    if (e.target && e.target.closest('a')) return;
+                    selectCard(card);
+                });
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectCard(card);
+                    }
+                });
+            });
+
+            billingBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    billing = btn.getAttribute('data-billing') === 'annual' ? 'annual' : 'monthly';
+                    billingBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    cards.forEach((c) => {
+                        const amt = c.querySelector('.price-amount[data-price-m]');
+                        const sub = c.querySelector('[data-sub-el]');
+                        if (amt) {
+                            amt.innerHTML = billing === 'annual'
+                                ? amt.getAttribute('data-price-a')
+                                : amt.getAttribute('data-price-m');
+                        }
+                        if (sub) {
+                            sub.textContent = c.getAttribute(billing === 'annual' ? 'data-sub-a' : 'data-sub-m') || '';
+                        }
+                    });
+                    renderSummary();
+                });
+            });
+
+            renderSummary();
+        })();
+
+        // Interactive FAQ accordion (smooth single-open behavior)
+        (function initFaqAccordion() {
+            const items = Array.from(document.querySelectorAll('.faq-list details'));
+            items.forEach((item) => {
+                item.addEventListener('toggle', () => {
+                    if (!item.open) return;
+                    items.forEach((other) => {
+                        if (other !== item && other.open) other.open = false;
+                    });
+                });
+            });
+        })();
+
+        // Subtle scroll-reveal animations
+        (function initScrollReveal() {
+            if (!('IntersectionObserver' in window)) return;
+            const targets = document.querySelectorAll('.section-header, .price-card, .contact-card, .wallet-card');
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            targets.forEach((el) => {
+                el.classList.add('reveal-on-scroll');
+                io.observe(el);
             });
         })();
 
