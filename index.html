@@ -570,7 +570,10 @@
                         Start Free
                     </a>
                 </div>
-                <p style="margin-top:12px;font-size:12px;color:var(--text-muted);line-height:1.5;">
+                <p style="margin-top:10px;font-size:12.5px;">
+                    <a href="#contact" style="color:var(--brand-green);font-weight:700;text-decoration:none;border-bottom:1px dashed rgba(22,82,58,0.45);padding-bottom:1px;">New here? Ask pangaBIZ anything &rarr;</a>
+                </p>
+                <p style="margin-top:8px;font-size:12px;color:var(--text-muted);line-height:1.5;">
                     Opens in your browser. Add it to your home screen for quick access.
                 </p>
 
@@ -1020,26 +1023,29 @@
             </div>
         </section>
 
-        <!-- AI Contact / Inquiry Form -->
+        <!-- AI Lead & Question Form -->
         <section class="contact-section" id="contact">
             <div class="container-sm">
                 <div class="contact-card">
-                    <div class="section-header" style="margin-bottom:16px;">
-                        <h2 style="font-size:22px;">Have a question? Ask us.</h2>
-                        <p style="font-size:13.5px;">Send us your question — you&rsquo;ll receive a response by email.</p>
+                    <div class="section-header" style="margin-bottom:14px;">
+                        <h2 style="font-size:22px;">New here? Ask what pangaBIZ can do for you.</h2>
+                        <p style="font-size:13.5px;">Ask about your duka, salon or food business, or anything else. You&rsquo;ll get an answer right here.</p>
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" aria-label="Sample questions">
+                        <button type="button" class="sample-q-chip" data-q="What is pangaBIZ?" style="padding:6px 12px;border-radius:999px;border:1px solid var(--card-border);background:#fff;color:var(--text-main);font-size:12px;font-weight:600;cursor:pointer;">What is pangaBIZ?</button>
+                        <button type="button" class="sample-q-chip" data-q="Is it free?" style="padding:6px 12px;border-radius:999px;border:1px solid var(--card-border);background:#fff;color:var(--text-main);font-size:12px;font-weight:600;cursor:pointer;">Is it free?</button>
+                        <button type="button" class="sample-q-chip" data-q="Will it work for my business?" style="padding:6px 12px;border-radius:999px;border:1px solid var(--card-border);background:#fff;color:var(--text-main);font-size:12px;font-weight:600;cursor:pointer;">Will it work for my business?</button>
                     </div>
                     <form id="contactForm" class="contact-grid">
                         <input type="text" name="pbz_hp_note" class="hp-field" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+                        <textarea id="contactQuestionInput" class="contact-input" name="message" rows="3" placeholder="e.g. Can it track my sales and expenses?" required maxlength="2000"></textarea>
                         <div class="contact-grid contact-grid-2">
                             <input class="contact-input" type="text" name="name" placeholder="Your name *" required maxlength="100">
-                            <input class="contact-input" type="email" name="email" placeholder="Your email *" required maxlength="160">
+                            <input class="contact-input" type="text" name="contact" placeholder="Email or WhatsApp number *" required maxlength="160">
                         </div>
-                        <div class="contact-grid contact-grid-2">
-                            <input class="contact-input" type="tel" name="phone" placeholder="Phone / WhatsApp (optional)" maxlength="40">
-                            <input class="contact-input" type="text" name="businessType" placeholder="Type of business (e.g. Duka, Salon)" maxlength="80">
-                        </div>
-                        <textarea class="contact-input" name="message" rows="3" placeholder="How can pangaBIZ help your shop? *" required maxlength="2000"></textarea>
-                        <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="justify-content:center;">Send Question</button>
+                        <input class="contact-input" type="text" name="businessType" placeholder="Business type (optional — e.g. Duka, Salon, Lash Tech, Laundry)" maxlength="80">
+                        <button type="submit" class="btn btn-primary" id="contactSubmitBtn" style="justify-content:center;">Get my answer</button>
+                        <p style="font-size:11.5px;color:var(--text-muted);text-align:center;margin:2px 0 0;">We&rsquo;ll save your details and may contact you about pangaBIZ.</p>
                     </form>
                     <div id="contactResult" style="display:none;margin-top:14px;padding:14px;border-radius:14px;background:#E6F0EB;border:1px solid #C4DBD0;font-size:13.5px;line-height:1.55;color:var(--text-main);"></div>
                 </div>
@@ -1101,24 +1107,55 @@
     </div>
 
     <script>
-        // Contact form submission -> AI reply + dual email + Super Admin inbox
+        // Lead question form -> save lead -> AI answer on screen (email only for pangaBIZ questions)
         (function initContactForm() {
             const form = document.getElementById('contactForm');
             const out = document.getElementById('contactResult');
             const btn = document.getElementById('contactSubmitBtn');
+            const qInput = document.getElementById('contactQuestionInput');
             if (!form || !out || !btn) return;
+
+            document.querySelectorAll('.sample-q-chip').forEach((chip) => {
+                chip.addEventListener('click', () => {
+                    const text = chip.getAttribute('data-q') || '';
+                    if (qInput) {
+                        qInput.value = text;
+                        qInput.focus();
+                    }
+                });
+            });
+
+            function showFailure(msg) {
+                out.style.display = 'block';
+                out.style.background = '#FEF2F2';
+                out.style.borderColor = '#FECACA';
+                out.textContent = '';
+                const p = document.createElement('p');
+                p.style.margin = '0 0 10px';
+                p.textContent = msg;
+                const wa = document.createElement('a');
+                wa.href = 'https://wa.me/254758596269';
+                wa.target = '_blank';
+                wa.rel = 'noopener noreferrer';
+                wa.className = 'btn btn-sm';
+                wa.style.background = '#25D366';
+                wa.style.color = '#fff';
+                wa.textContent = 'Chat on WhatsApp';
+                out.appendChild(p);
+                out.appendChild(wa);
+            }
+
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 btn.disabled = true;
-                btn.textContent = 'Sending...';
+                btn.textContent = 'Getting your answer...';
                 out.style.display = 'none';
                 const fd = new FormData(form);
                 const payload = {
-                    name: String(fd.get('name') || ''),
-                    email: String(fd.get('email') || ''),
-                    phone: String(fd.get('phone') || ''),
-                    businessType: String(fd.get('businessType') || ''),
                     message: String(fd.get('message') || ''),
+                    name: String(fd.get('name') || ''),
+                    contact: String(fd.get('contact') || ''),
+                    businessType: String(fd.get('businessType') || ''),
                     pbz_hp_note: String(fd.get('pbz_hp_note') || ''),
                 };
                 try {
@@ -1128,29 +1165,33 @@
                         body: JSON.stringify(payload),
                     });
                     const data = await res.json().catch(() => ({}));
-                    out.style.display = 'block';
-                    if (res.ok && data.success) {
+                    if (res.ok && data.success && data.reply) {
+                        out.style.display = 'block';
                         out.style.background = '#E6F0EB';
                         out.style.borderColor = '#C4DBD0';
-                        out.textContent = "Thank you for your inquiry. You'll get a response sent to your email.";
+                        out.textContent = '';
+                        const ans = document.createElement('p');
+                        ans.style.margin = '0';
+                        ans.style.whiteSpace = 'pre-wrap';
+                        ans.textContent = String(data.reply);
+                        out.appendChild(ans);
+                        if (data.emailed) {
+                            const note = document.createElement('p');
+                            note.style.margin = '8px 0 0';
+                            note.style.fontSize = '12px';
+                            note.style.color = '#4A5D52';
+                            note.textContent = 'We also emailed a copy of this answer to you.';
+                            out.appendChild(note);
+                        }
                         form.reset();
-                        setTimeout(() => {
-                            out.style.display = 'none';
-                            out.textContent = '';
-                        }, 6000);
                     } else {
-                        out.style.background = '#FEF2F2';
-                        out.style.borderColor = '#FECACA';
-                        out.textContent = String(data.error || 'Could not send right now. Please message us on WhatsApp: +254 758 596 269.');
+                        showFailure(String(data.error || "Our assistant couldn't answer right now. Please message us on WhatsApp for fast help."));
                     }
                 } catch {
-                    out.style.display = 'block';
-                    out.style.background = '#FEF2F2';
-                    out.style.borderColor = '#FECACA';
-                    out.textContent = 'Network error. Please message us on WhatsApp: +254 758 596 269.';
+                    showFailure('Network error while getting your answer. Please message us on WhatsApp for fast help.');
                 } finally {
                     btn.disabled = false;
-                    btn.textContent = 'Send Question';
+                    btn.textContent = 'Get my answer';
                 }
             });
         })();
