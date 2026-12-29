@@ -4,6 +4,7 @@
 
 ## Official URLs
 - Landing Page: https://pangabiz.co.ke/
+- Fries, Fast Food & Kibanda POS Guide: https://pangabiz.co.ke/fast-food-pos-kenya/
 - Duka POS Guide: https://pangabiz.co.ke/duka-pos-kenya/
 - Salon, Lash & Nail Tech Booking Guide: https://pangabiz.co.ke/salon-booking-app-kenya/
 - Laundry Service App Guide: https://pangabiz.co.ke/laundry-app-kenya/
@@ -13,6 +14,8 @@
 - Sign Up (Free Starter): https://app.pangabiz.co.ke/signup
 - Live Shop Directory: https://app.pangabiz.co.ke/order
 - Dynamic Bio Link Pages: https://pangabiz.co.ke/go/
+- Official TikTok: https://www.tiktok.com/@pangabiz.kenya
+- Done-for-You Shop Setup Help (WhatsApp): https://wa.me/254758596269
 - Android APK (Latest Signed Release): https://github.com/DUKE21-BYTE/PangaBiz/releases/latest/download/pangabiz.apk
 - Privacy Policy: https://pangabiz.co.ke/PRIVACY.md
 - Terms of Service: https://pangabiz.co.ke/TERMS.md
@@ -21,14 +24,14 @@
 Small business owners in Kenya often record high daily sales yet feel broke because stock money, operating expenses, savings, debt repayments, and personal withdrawals get mixed together—and closed/zero-sales days disappear into blank notebook pages.
 
 pangaBIZ solves this with:
-- **Budget & Money Split (example 40/25/15/20 split):** Customizable planning split across Stock (40%), Ops (25%), Savings (15%), and Personal (20%), plus Cash vs. M-Pesa mismatch warnings and real-balance reconciliation. Does not hold merchant funds.
+- **Budget & Money Split (example 40/25/15/20 split):** Planning tracker only (holds NO funds) across Stock (40%), Ops (25%), Savings (15%), and Personal (20%), plus Cash vs. M-Pesa mismatch warnings and real-balance reconciliation.
 - **Voice Business Notebook (English, Swahili & Sheng):** Dictate notes and convert spoken expenses/sales into one-tap draft transactions.
 - **Closed-Day Tracking & Adaptive Summaries:** Daily, weekly, and monthly summaries automatically adapt to the shop's business category (never locked to food terms).
 - **Ask Your Notebook (AI Assistant):** Answers questions using the shop's own actual records (verified figures, zero invented numbers) and surfaces proactive warnings.
 
 ## Core Features
 - 3-second offline-first POS counter (works with zero internet bundles; syncs automatically when online)
-- Customer Madeni (credit) book with WhatsApp reminders & cloud backup
+- Customer Madeni (credit) book with 1-tap WhatsApp reminders (owner reviews & sends; never spams) & cloud backup
 - Supplier debt & expense tracking with category autocomplete
 - Direct-to-Till / Paybill M-Pesa STK Push checkout (available on Standard Monthly/Annual and Multi-Branch plans)
 - Category-adaptive online storefront & service bookings:
