@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Digital Madeni Book App for Kenya — Track Credit &amp; Debts | pangaBIZ</title>
-  <meta name="description" content="Track customer credit (Madeni), partial repayments, supplier debts &amp; WhatsApp reminders offline — backed up safely to your account with pangaBIZ.">
+  <title>Digital Madeni Book App for Kenya — Track Customer Credit, Partial Repayments &amp; WhatsApp Reminders | pangaBIZ</title>
+  <meta name="description" content="Replace torn credit exercise books in Kenya. Track customer Madeni, partial repayments, supplier debts &amp; 1-tap polite WhatsApp reminders offline with cloud backup on pangaBIZ. Includes ready-to-use Swahili &amp; English reminder templates + debt recovery calculator.">
+  <meta name="keywords" content="madeni book app Kenya, customer credit tracker Kenya, debt book app Kenya, duka credit ledger app, WhatsApp payment reminder Kenya, supplier debt tracker Kenya, offline madeni app, small business credit management Kenya">
   <link rel="canonical" href="https://pangabiz.co.ke/madeni-book-app/">
-  <meta property="og:title" content="Digital Madeni Book App for Kenya | pangaBIZ">
-  <meta property="og:description" content="Replace torn credit pages. Track every customer deni, partial payment &amp; send polite WhatsApp reminders — free to start.">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="Digital Madeni Book App for Kenya — Track Credit &amp; Debts | pangaBIZ">
+  <meta property="og:description" content="Track every customer deni, partial repayment &amp; supplier balance offline with cloud backup and 1-tap WhatsApp reminders.">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://pangabiz.co.ke/madeni-book-app/">
   <meta property="og:image" content="https://pangabiz.co.ke/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,12 +31,42 @@
         ]
       },
       {
+        "@type": "SoftwareApplication",
+        "name": "pangaBIZ Digital Madeni & Supplier Credit Book",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android, iOS, Web (PWA)",
+        "url": "https://pangabiz.co.ke/madeni-book-app/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KES",
+          "lowPrice": "0",
+          "highPrice": "2499",
+          "offerCount": "4"
+        },
+        "description": "Offline-first customer Madeni (credit) ledger, partial repayment tracker, supplier debt book, and 1-tap WhatsApp reminder tool built for Kenyan small businesses."
+      },
+      {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
             "name": "What happens to my Madeni records if I lose my phone?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Your Madeni and supplier ledgers back up automatically to your cloud account whenever you're online. Sign in on a new phone to restore them." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Your Madeni and supplier ledgers back up automatically to your pangaBIZ cloud account whenever you are online. Sign in on a new phone to restore every balance, or export CSV/JSON backups anytime." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I record partial repayments when a customer pays in bits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. If a regular owes KSh 1,450 and pays KSh 500 via M-Pesa today, log the partial payment in one tap — pangaBIZ updates the remaining balance to KSh 950 and keeps the timestamped history." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does pangaBIZ send WhatsApp reminders automatically or from my own WhatsApp?",
+            "acceptedAnswer": { "@type": "Answer", "text": "pangaBIZ drafts a polite, clear balance reminder with your shop name and amount so you tap once to send it straight from your own WhatsApp number — zero extra SMS fees and customers immediately recognize your shop." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which pangaBIZ plan includes the Madeni Book?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Start free on Starter Free (first 100 POS sales) to experience pangaBIZ, then unlock the full Madeni & Supplier Credit Book plus 1-tap WhatsApp reminders on Standard (KSh 35/day, KSh 179/week, KSh 599/month) or Multi-Branch (KSh 2,499/month)." }
           }
         ]
       }
@@ -43,86 +74,311 @@
   }
   </script>
   <style>
-    :root{--bg:#F8F4EE;--card:#FFFFFF;--border:#E9E1D5;--green:#16523A;--green-dark:#124330;--green-soft:#E6F0EB;--orange:#E67A15;--text:#2B2622;--muted:#6B625A;--heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--body-font:'Inter',system-ui,-apple-system,sans-serif;}
+    :root{--bg:#F8F4EE;--card:#FFFFFF;--soft:#F2ECE2;--border:#E9E1D5;--green:#16523A;--green-dark:#124330;--green-soft:#E6F0EB;--orange:#E67A15;--orange-soft:#FFF6EB;--text:#2B2622;--muted:#6B625A;--heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--body-font:'Inter',system-ui,-apple-system,sans-serif;--shadow:0 10px 28px rgba(43,38,34,0.06);}
     *{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;overflow-x:hidden;}
     body{font-family:var(--body-font);background:var(--bg);color:var(--text);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-    h1,h2,h3,.brand{font-family:var(--heading-font);}
+    h1,h2,h3,.brand,.plan-amount{font-family:var(--heading-font);}
+    a{color:var(--green);}
     .topbar{position:sticky;top:0;z-index:40;background:rgba(248,244,238,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
-    .topbar-inner{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-    .wrap{max-width:880px;margin:0 auto;padding:28px 18px 72px;}
+    .topbar-inner{max-width:1040px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
     .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-weight:800;font-size:19px;letter-spacing:-.02em;}
     .brand img{width:26px;height:26px;border-radius:7px;}
     .brand span{color:var(--orange);}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s;}
+    .nav-links{display:none;gap:16px;align-items:center;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600;}
+    .nav-links a:hover{color:var(--green);}
+    @media(min-width:820px){.nav-links{display:flex;}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s;}
     .btn-sm{padding:9px 14px;font-size:13px;border-radius:10px;}
     .btn-primary{background:var(--green);color:#fff;}
     .btn-primary:hover{background:var(--green-dark);}
+    .btn-accent{background:var(--orange);color:#fff;}
     .btn-ghost{background:#fff;color:var(--text);border-color:var(--border);}
     .btn-ghost:hover{border-color:var(--green);color:var(--green);}
+    .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 76px;}
+    .crumb{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+    .crumb a{text-decoration:none;color:var(--muted);font-weight:600;}
     .badge{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;}
-    h1{font-size:clamp(28px,5vw,40px);line-height:1.14;margin-bottom:14px;letter-spacing:-.025em;}
-    .lead{font-size:16px;color:var(--muted);margin-bottom:22px;max-width:64ch;}
-    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0;}
-    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:16px;}}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.13;margin-bottom:14px;letter-spacing:-.025em;max-width:22ch;}
+    .lead{font-size:16px;color:var(--muted);margin-bottom:20px;max-width:64ch;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+    .trust-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+    .pill{background:#fff;border:1px solid var(--border);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);}
+    .pill strong{color:var(--green);}
+    section{margin-bottom:50px;scroll-margin-top:78px;}
+    .sec-kicker{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--orange);margin-bottom:6px;}
+    h2{font-size:clamp(22px,3.5vw,29px);line-height:1.2;letter-spacing:-.02em;margin-bottom:10px;}
+    .sec-sub{font-size:15px;color:var(--muted);margin-bottom:20px;max-width:68ch;}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:680px){.grid-2{grid-template-columns:repeat(2,1fr);gap:16px;}}
     .card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(43,38,34,0.04);}
-    .card h3{font-size:15.5px;margin-bottom:6px;color:var(--green);}
-    .card p{font-size:13.5px;color:var(--muted);}
-    .cta-box{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:20px;padding:28px 22px;text-align:center;margin-top:34px;}
-    .cta-box h2{color:#fff;margin-top:0;}
-    .cta-box p{color:rgba(255,255,255,.88);margin:8px auto 18px;font-size:14.5px;max-width:54ch;}
-    .cta-box .btn-primary{background:var(--orange);}
-    footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
+    .card h3{font-size:16px;margin-bottom:6px;color:var(--green);}
+    .card p,.card li{font-size:13.5px;color:var(--muted);}
+    .card ul{padding-left:18px;margin-top:8px;}
+    .card li{margin-bottom:5px;}
+    .msg-bubble{background:#E8F8EE;border:1px solid #C4E6D0;border-radius:14px;padding:14px 16px;font-size:13.5px;color:#1D3A2A;margin-top:10px;line-height:1.55;}
+    .msg-bubble strong{color:var(--green);}
+    .calc-box{background:var(--card);border:1.5px solid var(--green);border-radius:20px;padding:22px;box-shadow:var(--shadow);}
+    .calc-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;}
+    @media(min-width:740px){.calc-grid{grid-template-columns:1.1fr 0.9fr;}}
+    .field{margin-bottom:13px;}
+    .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px;}
+    .field input[type="range"]{width:100%;accent-color:var(--green);cursor:pointer;}
+    .calc-out{background:var(--green);color:#fff;border-radius:16px;padding:20px;}
+    .calc-metric{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.16);}
+    .calc-metric:last-of-type{border-bottom:none;}
+    .calc-metric span{font-size:13px;color:rgba(255,255,255,0.84);}
+    .calc-metric strong{font-size:19px;}
+    .calc-metric.highlight strong{font-size:23px;color:#FFD089;}
+    .plan-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:820px){.plan-grid{grid-template-columns:repeat(3,1fr);gap:16px;}}
+    .plan-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;}
+    .plan-card.featured{border-color:var(--green);background:#F6FAF7;box-shadow:var(--shadow);}
+    .plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+    .plan-badge{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--orange-soft);color:var(--orange);white-space:nowrap;}
+    .plan-card.featured .plan-badge{background:var(--green);color:#fff;}
+    .plan-card h3{font-size:16px;margin-top:5px;}
+    .plan-amount{font-size:22px;font-weight:800;color:var(--green);}
+    .plan-sub{font-size:12px;color:var(--muted);margin:3px 0 9px;}
+    .plan-card ul{padding-left:16px;font-size:13px;color:var(--muted);line-height:1.45;}
+    .plan-card li{margin-bottom:4px;}
+    .plan-card .btn{width:100%;padding:10px 14px;font-size:13.5px;}
+    .faq-list{display:flex;flex-direction:column;gap:10px;}
+    details{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 17px;}
+    summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    summary::after{content:"+";font-size:19px;color:var(--green);font-weight:700;}
+    details[open] summary::after{content:"−";}
+    details p{margin-top:9px;font-size:13.5px;color:var(--muted);}
+    .cta-box{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:22px;padding:30px 22px;text-align:center;margin-top:20px;}
+    .cta-box h2{color:#fff;margin-bottom:8px;}
+    .cta-box p{color:rgba(255,255,255,.88);margin:0 auto 20px;font-size:14.5px;max-width:56ch;}
+    .cta-box .cta-row{justify-content:center;margin-bottom:0;}
+    footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
     footer a{color:var(--green);text-decoration:none;font-weight:700;}
+    .footer-links{display:flex;flex-wrap:wrap;gap:12px;}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/"><img src="/favicon-circle.png?v=2" alt="pangaBIZ" width="26" height="26"><span>panga<span>BIZ</span></span></a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#templates">WhatsApp Templates</a>
+        <a href="#recovery-calc">Debt Calculator</a>
+        <a href="#rules">5 Credit Rules</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
       <a class="btn btn-primary btn-sm" href="https://app.pangabiz.co.ke/signup">Start Free</a>
     </div>
   </header>
-  <div class="wrap">
 
-    <span class="badge">Customer Credit &amp; Supplier Debt Tracker</span>
-    <h1>Never Forget a Shilling Owed to Your Shop</h1>
-    <p class="lead">Torn pages and forgotten promises silently kill small businesses. Track every customer <strong>deni</strong>, partial repayment, and supplier balance in one offline-first Madeni book — synced safely to your account.</p>
+  <main class="wrap">
+    <div class="crumb"><a href="/">pangaBIZ Kenya</a> &rsaquo; Digital Madeni Book App Kenya</div>
+
+    <span class="badge">Customer Credit &amp; Supplier Debt Tracker &middot; Kenya</span>
+    <h1>Never Lose Another Shilling to Torn Pages or Forgotten Madeni</h1>
+    <p class="lead">Small credit favors to loyal neighbours, estate regulars, and corporate clients quietly drain working capital when written on scrap paper. Track every customer <strong>deni</strong>, partial repayment, and supplier balance in one offline-first Madeni book &mdash; safely backed up to your account.</p>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Open Your Free Madeni Book</a>
-      <a class="btn btn-ghost" href="https://wa.me/254758596269" target="_blank" rel="noopener">WhatsApp Support</a>
+      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Start Your Digital Shop Book</a>
+      <a class="btn btn-ghost" href="https://wa.me/254758596269?text=Hi%20pangaBIZ%2C%20I%20want%20to%20set%20up%20my%20Madeni%20book." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>1-Tap Credit Logging</h3>
-        <p>Ring up a sale as <strong>Credit</strong> directly from the POS counter — it lands in that customer's balance automatically.</p>
-      </div>
-      <div class="card">
-        <h3>Partial Repayments</h3>
-        <p>Track when someone pays part today and the rest on Friday without losing the running balance.</p>
-      </div>
-      <div class="card">
-        <h3>WhatsApp Reminders</h3>
-        <p>Send a neat, polite balance reminder in one tap straight to the customer's WhatsApp.</p>
-      </div>
-      <div class="card">
-        <h3>Cloud Backup Included</h3>
-        <p>Losing your phone doesn't erase your Madeni book. Sign in on a new phone and restore everything synced online.</p>
-      </div>
+    <div class="trust-pills">
+      <span class="pill"><strong>1-Tap Credit From POS</strong></span>
+      <span class="pill"><strong>Partial Repayments</strong></span>
+      <span class="pill"><strong>Polite WhatsApp Reminders</strong></span>
+      <span class="pill"><strong>Phone-Loss Cloud Backup</strong></span>
     </div>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="sec-kicker">Built for Real Kenyan Cash Flow</div>
+      <h2>How pangaBIZ Replaces Your Paper Credit Book</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1-Tap Credit Straight From the POS Counter</h3>
+          <p>When a regular picks up milk, groceries, fries, or hardware supplies and says &ldquo;niandikie, nalipa Friday,&rdquo; tap <strong>Credit</strong> at checkout. It records the exact items, date, and running balance automatically without polluting your physical cash drawer total.</p>
+        </div>
+        <div class="card">
+          <h3>Partial Repayments Without Math Errors</h3>
+          <p>Customers rarely clear a full balance in one go. Log KSh 300 today and KSh 500 on Monday &mdash; pangaBIZ deducts each repayment, logs Cash vs M-Pesa, and keeps a clean audit trail so nobody argues about what was paid.</p>
+        </div>
+        <div class="card">
+          <h3>Supplier Credit Ledger Included</h3>
+          <p>Track what <em>you</em> owe wholesalers, bread distributors, milk suppliers, or gas vendors right beside customer madeni so you never get blindsided on delivery day.</p>
+        </div>
+        <div class="card">
+          <h3>Safe Even If Your Phone Is Lost</h3>
+          <p>Paper books get lost, torn, or soaked by rain. Every Madeni entry in pangaBIZ syncs to your secure cloud account whenever online &mdash; sign in on a new phone and your entire credit book returns intact.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- READY-TO-USE WHATSAPP REMINDER TEMPLATES -->
+    <section id="templates">
+      <div class="sec-kicker">Collect Faster Without Offending Regulars</div>
+      <h2>Polite Kenyan WhatsApp Madeni Reminder Templates (Built Into 1-Tap Send)</h2>
+      <p class="sec-sub">Most shop owners lose money because asking a neighbour for money feels awkward. A polite, clear WhatsApp message with the exact figure and your M-Pesa Till gets paid <strong>2&ndash;3&times; faster</strong> than waiting in silence.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Friendly End-Month Reminder (English)</h3>
+          <div class="msg-bubble">
+            Hello <strong>[Name]</strong>, hope you&rsquo;re doing well! Quick polite reminder from <strong>[Your Shop]</strong> &mdash; your current balance is <strong>KSh [Amount]</strong>. Whenever you&rsquo;re ready, you can clear via M-Pesa Till <strong>[Till No.]</strong>. Thank you for always supporting our shop!
+          </div>
+        </div>
+        <div class="card">
+          <h3>Warm Neighbourhood Reminder (Swahili)</h3>
+          <div class="msg-bubble">
+            Habari <strong>[Name]</strong>! Asante sana kwa kuendelea kutu-support pale <strong>[Your Shop]</strong>. Hii ni ukumbusho mdogo tu wa salio la <strong>KSh [Amount]</strong>. Unaweza lipa kwa M-Pesa Till <strong>[Till No.]</strong> ukiwa tayari. Barikiwa!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TRAPPED CASH RECOVERY CALCULATOR -->
+    <section id="recovery-calc">
+      <div class="sec-kicker">Interactive Cash-Flow Tool</div>
+      <h2>How Much Working Capital Is Trapped in Your Madeni Book?</h2>
+      <p class="sec-sub">See how much stock money sits outside your shop right now &mdash; and how much cash you recover immediately by sending timely WhatsApp reminders.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div>
+            <div class="field">
+              <label for="mCust"><span>Customers Currently Owing You</span><span id="mCustVal">18 customers</span></label>
+              <input id="mCust" type="range" min="3" max="100" step="1" value="18">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="mAvg"><span>Average Balance Per Customer</span><span id="mAvgVal">KSh 1,200</span></label>
+              <input id="mAvg" type="range" min="200" max="15000" step="100" value="1200">
+            </div>
+          </div>
+
+          <div class="calc-out" aria-live="polite">
+            <div class="calc-metric"><span>Total Cash Trapped in Madeni</span><strong id="outTrapped">KSh 21,600</strong></div>
+            <div class="calc-metric highlight"><span>Cash Recovered (70% Paid via Reminders)</span><strong id="outRecovered">KSh 15,120</strong></div>
+            <div class="calc-metric"><span>Annual Savings vs. 15% Bad-Debt Write-Off</span><strong id="outSaved">KSh 38,880 / yr</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 GOLDEN RULES -->
+    <section id="rules">
+      <div class="sec-kicker">Kenyan Shopkeeper Best Practices</div>
+      <h2>5 Golden Rules for Offering Safe Credit Without Going Broke</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Set a Hard Ceiling Per Regular</h3>
+          <p>Never let a single customer&rsquo;s balance exceed what they comfortably clear at end-month (e.g., KSh 2,000 for a duka regular). Checking their live balance in pangaBIZ takes 2 seconds before handing over new items.</p>
+        </div>
+        <div class="card">
+          <h3>2. Always Record the Date &amp; Exact Items</h3>
+          <p>Disputes happen when a paper note just says &ldquo;Kamau 1,300.&rdquo; Digital credit entries show the exact date and item list so customers trust your figures immediately.</p>
+        </div>
+        <div class="card">
+          <h3>3. Send Reminders 2 Days Before Payday</h3>
+          <p>Send polite WhatsApp reminders on the 28th or Friday morning <em>before</em> salaries are spent elsewhere &mdash; not a week later when money is gone.</p>
+        </div>
+        <div class="card">
+          <h3>4. Never Count Unpaid Madeni as Cash Profit</h3>
+          <p>pangaBIZ separates Cash, M-Pesa, and Credit totals on your Daily Summary so you never confuse unpaid promises with real stock money in hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="sec-kicker">Transparent KES Plans</div>
+      <h2>Recover Thousands in Madeni for KSh 599/Month</h2>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Free Starter</span><h3>Starter Free</h3></div>
+              <div class="plan-amount">KSh 0</div>
+            </div>
+            <div class="plan-sub">First 100 recorded sales free</div>
+            <ul>
+              <li>Fast offline POS counter &amp; Daily Summary</li>
+              <li>Business &amp; Personal expense tracking</li>
+              <li>Text Notebook, History &amp; CSV/JSON export</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Start Free</a>
+        </div>
+
+        <div class="plan-card featured">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Madeni Unlocked</span><h3>Standard (1 Shop)</h3></div>
+              <div class="plan-amount">KSh 599<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 35/day &middot; KSh 179/wk &middot; KSh 5,990/yr</div>
+            <ul>
+              <li><strong>Full Customer Madeni &amp; Supplier Credit Book</strong></li>
+              <li>Partial repayments &amp; 1-tap WhatsApp reminders</li>
+              <li>Weekly/Monthly summaries, AI Advisor &amp; Online Menu</li>
+              <li>Cloud backup + Reminders &amp; Budget Split</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Unlock Madeni Book &rarr;</a>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Up to 5 Shops</span><h3>Multi-Branch</h3></div>
+              <div class="plan-amount">KSh 2,499<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 24,990/yr (2 months free)</div>
+            <ul>
+              <li>Unverified-credit anomaly alerts across all branches</li>
+              <li>Up to 10 Staff PINs + Barcode/Printer &amp; STK included</li>
+              <li>Owner Command Center &amp; WhatsApp Executive Digest</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Launch Multi-Branch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs">
+      <div class="sec-kicker">Frequently Asked Questions</div>
+      <h2>Common Questions About the pangaBIZ Madeni Book</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What happens to my Madeni records if I lose my phone?</summary>
+          <p>Every Madeni and supplier balance backs up automatically to your cloud account whenever your phone is online. Sign in on a new phone to restore them immediately.</p>
+        </details>
+        <details>
+          <summary>Can I record partial repayments when a customer pays in installments?</summary>
+          <p>Yes. Log each partial payment (Cash or M-Pesa) and pangaBIZ recalculates the running balance automatically while keeping a timestamped record.</p>
+        </details>
+        <details>
+          <summary>Are there extra SMS charges for sending reminders?</summary>
+          <p>No! Reminders open directly in your own WhatsApp with a neat pre-filled message &mdash; zero bulk SMS fees and your customer immediately recognizes your shop number.</p>
+        </details>
+      </div>
+    </section>
 
     <div class="cta-box">
-      <h2>Protect Your Cash Flow Today</h2>
-      <p>Start free with your first 100 POS sales, then unlock the full Madeni Book &amp; 1-tap WhatsApp reminders on Standard (KSh 35/day, KSh 179/week, or KSh 599/month).</p>
-      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Start Free →</a>
+      <h2>Protect Your Working Capital Today</h2>
+      <p>Start free with your first 100 POS sales, then unlock the full Madeni Book &amp; 1-tap WhatsApp reminders on Standard (from KSh 35/day or KSh 599/month).</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="https://app.pangabiz.co.ke/signup">Start Free Now &rarr;</a>
+        <a class="btn btn-ghost" href="https://wa.me/254758596269?text=Hi%20pangaBIZ%2C%20help%20me%20move%20my%20Madeni%20book%20to%20pangaBIZ." target="_blank" rel="noopener">WhatsApp Support</a>
+      </div>
     </div>
 
     <footer>
-      <div><a href="/">← pangaBIZ Home</a></div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <div><a href="/">&larr; pangaBIZ Home</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div>
+      <div class="footer-links">
         <a href="/fast-food-pos-kenya/">Fast Food POS</a>
         <a href="/kutus/">Kutus Marketplace</a>
         <a href="/duka-pos-kenya/">Duka POS</a>
@@ -131,6 +387,24 @@
         <a href="/loyverse-alternative-kenya/">Loyverse Alternative</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      var c = document.getElementById("mCust"), a = document.getElementById("mAvg");
+      function fmt(n) { return "KSh " + Math.round(n).toLocaleString("en-KE"); }
+      function upd() {
+        var cu = Number(c.value), av = Number(a.value);
+        document.getElementById("mCustVal").textContent = cu + " customers";
+        document.getElementById("mAvgVal").textContent = fmt(av);
+        var trapped = cu * av;
+        document.getElementById("outTrapped").textContent = fmt(trapped);
+        document.getElementById("outRecovered").textContent = fmt(trapped * 0.7);
+        document.getElementById("outSaved").textContent = fmt(trapped * 0.15 * 12) + " / yr";
+      }
+      [c, a].forEach(function (el) { if (el) el.addEventListener("input", upd); });
+      upd();
+    })();
+  </script>
 </body>
 </html>

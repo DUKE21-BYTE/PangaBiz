@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Laundry &amp; Dry Cleaning POS App for Kenya | pangaBIZ</title>
-  <meta name="description" content="Manage drop-offs, pickups, deliveries, Washing &amp; folding order tracking, customer alerts, expenses &amp; daily profit in Kenya with pangaBIZ.">
+  <title>Laundry &amp; Dry Cleaning POS App for Kenya (+ Startup &amp; Pricing Guide) | pangaBIZ</title>
+  <meta name="description" content="Manage drop-offs, pickups, deliveries, Washing &amp; folding order tracking, pay-on-collection Madeni, soap/water/KPLC expenses &amp; daily profit in Kenya with pangaBIZ. Includes Kenyan laundry startup guide &amp; profit calculator.">
+  <meta name="keywords" content="laundry POS app Kenya, dry cleaning software Kenya, mama fua business app Kenya, laundry pickup delivery app Kenya, how to start a laundry business in Kenya, laundromat POS Kenya, duvet washing pricing Kenya">
   <link rel="canonical" href="https://pangabiz.co.ke/laundry-app-kenya/">
   <meta property="og:title" content="Laundry &amp; Dry Cleaning POS App for Kenya | pangaBIZ">
-  <meta property="og:description" content="Built-in Laundry preset with Drop-off/Pickup, Pickup &amp; Delivery, and live Washing &amp; folding tracking status.">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="Built-in Laundry preset with Drop-off/Pickup, Pickup &amp; Delivery, live Washing &amp; folding customer tracking, and offline profit tracking.">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://pangabiz.co.ke/laundry-app-kenya/">
   <meta property="og:image" content="https://pangabiz.co.ke/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -21,94 +22,408 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "pangaBIZ", "item": "https://pangabiz.co.ke/" },
-      { "@type": "ListItem", "position": 2, "name": "Laundry App Kenya", "item": "https://pangabiz.co.ke/laundry-app-kenya/" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "pangaBIZ", "item": "https://pangabiz.co.ke/" },
+          { "@type": "ListItem", "position": 2, "name": "Laundry App Kenya", "item": "https://pangabiz.co.ke/laundry-app-kenya/" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "pangaBIZ Laundry & Dry Cleaning POS",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Android, iOS, Web (PWA)",
+        "url": "https://pangabiz.co.ke/laundry-app-kenya/",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KES",
+          "lowPrice": "0",
+          "highPrice": "2499",
+          "offerCount": "4"
+        },
+        "description": "Offline-first laundry POS, Drop-off/Pickup and Pickup & Delivery ordering, Washing & folding live customer tracking, and expense control built for Kenyan laundromats and mama fua businesses."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does pangaBIZ support per-kg, duvet, and suit laundry pricing?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add laundry services per kg, per duvet size, per curtain, or per suit. Customers see Drop-off/Pickup and Pickup & Delivery options plus live Washing & folding order tracking." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does pangaBIZ print individual barcode garment stickers for each shirt?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not yet — pangaBIZ tracks laundry per order ticket (with optional 58mm/80mm thermal ticket receipts via the hardware add-on on Standard or included on Multi-Branch), rather than per-garment barcode tags." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much capital do I need to start a laundry business in Kenya?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A home-based or estate pickup-and-delivery laundry (1 semi-auto or front-load washer, detergents, iron box, and boda rider partnership) can start around KSh 45,000 to KSh 120,000. A full commercial laundromat with heavy-duty washers and dryers typically starts from KSh 250,000 to KSh 600,000+." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I track unpaid pay-on-collection laundry orders?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Log unpaid drop-offs under your Madeni book (Standard+), track partial deposits, and send 1-tap WhatsApp reminders when clothes are ready for pickup." }
+          }
+        ]
+      }
     ]
   }
   </script>
   <style>
-    :root{--bg:#F8F4EE;--card:#FFFFFF;--border:#E9E1D5;--green:#16523A;--green-dark:#124330;--green-soft:#E6F0EB;--orange:#E67A15;--text:#2B2622;--muted:#6B625A;--heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--body-font:'Inter',system-ui,-apple-system,sans-serif;}
+    :root{--bg:#F8F4EE;--card:#FFFFFF;--soft:#F2ECE2;--border:#E9E1D5;--green:#16523A;--green-dark:#124330;--green-soft:#E6F0EB;--orange:#E67A15;--orange-soft:#FFF6EB;--text:#2B2622;--muted:#6B625A;--heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--body-font:'Inter',system-ui,-apple-system,sans-serif;--shadow:0 10px 28px rgba(43,38,34,0.06);}
     *{box-sizing:border-box;margin:0;padding:0;}
     html{scroll-behavior:smooth;overflow-x:hidden;}
     body{font-family:var(--body-font);background:var(--bg);color:var(--text);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-    h1,h2,h3,.brand{font-family:var(--heading-font);}
+    h1,h2,h3,.brand,.plan-amount,.tier-price{font-family:var(--heading-font);}
+    a{color:var(--green);}
     .topbar{position:sticky;top:0;z-index:40;background:rgba(248,244,238,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
-    .topbar-inner{max-width:880px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-    .wrap{max-width:880px;margin:0 auto;padding:28px 18px 72px;}
+    .topbar-inner{max-width:1040px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
     .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-weight:800;font-size:19px;letter-spacing:-.02em;}
     .brand img{width:26px;height:26px;border-radius:7px;}
     .brand span{color:var(--orange);}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s;}
+    .nav-links{display:none;gap:16px;align-items:center;}
+    .nav-links a{text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:600;}
+    .nav-links a:hover{color:var(--green);}
+    @media(min-width:820px){.nav-links{display:flex;}}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;border:1.5px solid transparent;transition:background .15s,border-color .15s;}
     .btn-sm{padding:9px 14px;font-size:13px;border-radius:10px;}
     .btn-primary{background:var(--green);color:#fff;}
     .btn-primary:hover{background:var(--green-dark);}
+    .btn-accent{background:var(--orange);color:#fff;}
     .btn-ghost{background:#fff;color:var(--text);border-color:var(--border);}
     .btn-ghost:hover{border-color:var(--green);color:var(--green);}
+    .wrap{max-width:1040px;margin:0 auto;padding:26px 18px 76px;}
+    .crumb{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+    .crumb a{text-decoration:none;color:var(--muted);font-weight:600;}
     .badge{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;}
-    h1{font-size:clamp(28px,5vw,40px);line-height:1.14;margin-bottom:14px;letter-spacing:-.025em;}
-    .lead{font-size:16px;color:var(--muted);margin-bottom:22px;max-width:64ch;}
-    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin:22px 0;}
-    @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:16px;}}
+    h1{font-size:clamp(28px,5vw,42px);line-height:1.13;margin-bottom:14px;letter-spacing:-.025em;max-width:22ch;}
+    .lead{font-size:16px;color:var(--muted);margin-bottom:20px;max-width:64ch;}
+    .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+    .trust-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;}
+    .pill{background:#fff;border:1px solid var(--border);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);}
+    .pill strong{color:var(--green);}
+    section{margin-bottom:50px;scroll-margin-top:78px;}
+    .sec-kicker{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--orange);margin-bottom:6px;}
+    h2{font-size:clamp(22px,3.5vw,29px);line-height:1.2;letter-spacing:-.02em;margin-bottom:10px;}
+    .sec-sub{font-size:15px;color:var(--muted);margin-bottom:20px;max-width:68ch;}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:680px){.grid-2{grid-template-columns:repeat(2,1fr);gap:16px;}}
+    .grid-3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:780px){.grid-3{grid-template-columns:repeat(3,1fr);gap:16px;}}
     .card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(43,38,34,0.04);}
-    .card h3{font-size:15.5px;margin-bottom:6px;color:var(--green);}
-    .card p{font-size:13.5px;color:var(--muted);}
-    .cta-box{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:20px;padding:28px 22px;text-align:center;margin-top:34px;}
-    .cta-box h2{color:#fff;margin-top:0;}
-    .cta-box p{color:rgba(255,255,255,.88);margin:8px auto 18px;font-size:14.5px;max-width:54ch;}
-    .cta-box .btn-primary{background:var(--orange);}
-    footer{margin-top:42px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
+    .card h3{font-size:16px;margin-bottom:6px;color:var(--green);}
+    .card p,.card li{font-size:13.5px;color:var(--muted);}
+    .card ul{padding-left:18px;margin-top:8px;}
+    .card li{margin-bottom:5px;}
+    .step-tag{display:inline-block;background:var(--green-soft);color:var(--green);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px;text-transform:uppercase;}
+    .tier-price{font-size:19px;font-weight:800;color:var(--text);margin:4px 0 6px;}
+    .table-wrap{overflow-x:auto;background:var(--card);border:1.5px solid var(--border);border-radius:16px;margin:16px 0;}
+    table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px;}
+    th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--border);}
+    th{background:var(--soft);color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.04em;}
+    tr:last-child td{border-bottom:none;}
+    .calc-box{background:var(--card);border:1.5px solid var(--green);border-radius:20px;padding:22px;box-shadow:var(--shadow);}
+    .calc-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;}
+    @media(min-width:740px){.calc-grid{grid-template-columns:1.1fr 0.9fr;}}
+    .field{margin-bottom:13px;}
+    .field label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:5px;}
+    .field input[type="range"]{width:100%;accent-color:var(--green);cursor:pointer;}
+    .calc-out{background:var(--green);color:#fff;border-radius:16px;padding:20px;}
+    .calc-metric{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.16);}
+    .calc-metric:last-of-type{border-bottom:none;}
+    .calc-metric span{font-size:13px;color:rgba(255,255,255,0.84);}
+    .calc-metric strong{font-size:19px;}
+    .calc-metric.highlight strong{font-size:23px;color:#FFD089;}
+    .plan-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:820px){.plan-grid{grid-template-columns:repeat(3,1fr);gap:16px;}}
+    .plan-card{background:var(--card);border:1.5px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;}
+    .plan-card.featured{border-color:var(--green);background:#F6FAF7;box-shadow:var(--shadow);}
+    .plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+    .plan-badge{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--orange-soft);color:var(--orange);white-space:nowrap;}
+    .plan-card.featured .plan-badge{background:var(--green);color:#fff;}
+    .plan-card h3{font-size:16px;margin-top:5px;}
+    .plan-amount{font-size:22px;font-weight:800;color:var(--green);}
+    .plan-sub{font-size:12px;color:var(--muted);margin:3px 0 9px;}
+    .plan-card ul{padding-left:16px;font-size:13px;color:var(--muted);line-height:1.45;}
+    .plan-card li{margin-bottom:4px;}
+    .plan-card .btn{width:100%;padding:10px 14px;font-size:13.5px;}
+    .faq-list{display:flex;flex-direction:column;gap:10px;}
+    details{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:14px 17px;}
+    summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;}
+    summary::after{content:"+";font-size:19px;color:var(--green);font-weight:700;}
+    details[open] summary::after{content:"−";}
+    details p{margin-top:9px;font-size:13.5px;color:var(--muted);}
+    .cta-box{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:22px;padding:30px 22px;text-align:center;margin-top:20px;}
+    .cta-box h2{color:#fff;margin-bottom:8px;}
+    .cta-box p{color:rgba(255,255,255,.88);margin:0 auto 20px;font-size:14.5px;max-width:56ch;}
+    .cta-box .cta-row{justify-content:center;margin-bottom:0;}
+    footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
     footer a{color:var(--green);text-decoration:none;font-weight:700;}
+    .footer-links{display:flex;flex-wrap:wrap;gap:12px;}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/"><img src="/favicon-circle.png?v=2" alt="pangaBIZ" width="26" height="26"><span>panga<span>BIZ</span></span></a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#workflow">Wash Workflow</a>
+        <a href="#laundry-guide">Startup Guide</a>
+        <a href="#laundry-calc">Profit Calculator</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
       <a class="btn btn-primary btn-sm" href="https://app.pangabiz.co.ke/signup">Start Free</a>
     </div>
   </header>
-  <div class="wrap">
 
-    <span class="badge">For Kenyan Laundromats &amp; Dry Cleaners</span>
-    <h1>Track Every Wash, Pickup &amp; Delivery Without Paper Tags Getting Lost</h1>
-    <p class="lead">pangaBIZ adapts automatically for laundry businesses — customers choose <strong>Drop-off / Pickup</strong> or <strong>Pickup &amp; Delivery</strong> and track live progress from received to <strong>Washing &amp; folding</strong> to ready.</p>
+  <main class="wrap">
+    <div class="crumb"><a href="/">pangaBIZ Kenya</a> &rsaquo; Laundry &amp; Dry Cleaning POS App Kenya</div>
+
+    <span class="badge">For Kenyan Laundromats, Dry Cleaners &amp; Mama Fua Services</span>
+    <h1>Track Every Wash, Duvet, Pickup &amp; Delivery Without Losing Paper Tickets</h1>
+    <p class="lead">pangaBIZ adapts automatically for laundry businesses &mdash; customers choose <strong>Drop-off / Pickup</strong> or <strong>Pickup &amp; Delivery</strong>, follow live progress through <strong>Washing &amp; folding</strong> to ready, and pay straight to your Cash or M-Pesa Till.</p>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Try Free for Your Laundry</a>
-      <a class="btn btn-ghost" href="https://wa.me/254758596269" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Start Free for Your Laundry</a>
+      <a class="btn btn-ghost" href="https://wa.me/254758596269?text=Hi%20pangaBIZ%2C%20please%20help%20set%20up%20my%20laundry%20service." target="_blank" rel="noopener">Free Laundry Setup on WhatsApp</a>
     </div>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Laundry-Specific Orders</h3>
-        <p>Price per kg, per duvet, or per suit. Customers see clean Drop-off/Pickup and Pickup &amp; Delivery options.</p>
-      </div>
-      <div class="card">
-        <h3>Live Customer Tracking</h3>
-        <p>Customers check their own tracking link — including the <strong>Washing &amp; folding</strong> stage — cutting repeat WhatsApp calls.</p>
-      </div>
-      <div class="card">
-        <h3>Receipts &amp; Unpaid Tracking</h3>
-        <p>Print 58mm/80mm thermal receipts or record pay-on-collection orders cleanly inside your Madeni ledger.</p>
-      </div>
-      <div class="card">
-        <h3>Soap, Water &amp; Power Costs</h3>
-        <p>Log detergent, electricity tokens, and rider delivery costs in seconds so you see real monthly profit.</p>
-      </div>
+    <div class="trust-pills">
+      <span class="pill"><strong>Drop-Off &amp; Delivery Flows</strong></span>
+      <span class="pill"><strong>Live &ldquo;Washing &amp; Folding&rdquo; Status</strong></span>
+      <span class="pill"><strong>Offline Ready + Cloud Backup</strong></span>
     </div>
+
+    <!-- WORKFLOW -->
+    <section id="workflow">
+      <div class="sec-kicker">Built for Real Laundry Operations</div>
+      <h2>Cut Repeat &ldquo;Is My Duvet Ready?&rdquo; Calls in Half</h2>
+      <p class="sec-sub">Paper receipt books get wet, fade, or disappear in busy laundries. pangaBIZ gives every laundry ticket a clean digital record and customer tracking link.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Laundry-Specific Menu &amp; Delivery Options</h3>
+          <p>List washes per kg, 4&times;6/6&times;6 duvets, suits, curtains, sneakers, and express ironing. Your online storefront automatically shows <strong>Drop-off / Pickup</strong> and <strong>Pickup &amp; Delivery</strong> &mdash; never restaurant labels.</p>
+        </div>
+        <div class="card">
+          <h3>Live Customer Order Tracking</h3>
+          <p>Update a ticket from Received &rarr; <strong>Washing &amp; folding</strong> &rarr; Ready for pickup/delivery. Customers check their own link instead of calling every two hours.</p>
+        </div>
+        <div class="card">
+          <h3>Track Soap, Water, KPLC Tokens &amp; Boda Drops</h3>
+          <p>Log detergent jerricans, softener, water refills, electricity tokens, and <a href="/kutus-boda/">local boda delivery</a> fees under Business Expenses so your weekly profit reflects real costs.</p>
+        </div>
+        <div class="card">
+          <h3>Pay-on-Collection &amp; Thermal Ticket Receipts</h3>
+          <p>Record partial deposits or pay-on-pickup balances cleanly in your <a href="/madeni-book-app/">Madeni Book</a> (Standard+), and optionally connect a 58mm/80mm Bluetooth thermal printer for crisp drop-off tickets.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STARTUP & PRICING PLAYBOOK -->
+    <section id="laundry-guide">
+      <div class="sec-kicker">Kenyan Laundry Startup Playbook (2026)</div>
+      <h2>How to Start &amp; Price a Profitable Laundry Business in Kenya</h2>
+      <p class="sec-sub">Busy estates, hostels, and university towns (like Kutus, Juja, Rongai, Ruaka, and Roysambu) have huge weekly demand for duvets, sneakers, and wash-and-fold baskets. Here are the realistic setup tiers and market rates.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-tag">Tier 1 &middot; Lean Start</span>
+          <h3 style="margin-top:8px;">Estate Pickup / Mama Fua Hub</h3>
+          <div class="tier-price">KSh 45,000 &ndash; 120,000</div>
+          <ul>
+            <li>1 reliable front-load or twin-tub washer (8&ndash;10 kg) + steam iron</li>
+            <li>Detergents, fabric softener, drying racks &amp; branded laundry bags</li>
+            <li>Partner with local boda riders for doorstep pickup &amp; delivery</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="step-tag">Tier 2 &middot; Estate Shop</span>
+          <h3 style="margin-top:8px;">2-Machine Laundromat</h3>
+          <div class="tier-price">KSh 180,000 &ndash; 380,000</div>
+          <ul>
+            <li>2 commercial/heavy-duty washers (including 12kg+ for duvets) + dryer</li>
+            <li>Backup water storage tank (1,000L+) so water rationing never stops work</li>
+            <li>Shop signage, County Single Business Permit &amp; pangaBIZ online menu</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="step-tag">Tier 3 &middot; Full Service</span>
+          <h3 style="margin-top:8px;">Dry Cleaning &amp; Carpet Center</h3>
+          <div class="tier-price">KSh 500,000+</div>
+          <ul>
+            <li>Commercial washer-extractor, tumble dryer, press table &amp; carpet scrubber</li>
+            <li>Multiple drop-off counters managed under Multi-Branch PINs</li>
+            <li>Corporate contracts with BnBs, hostels &amp; local hotels</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:17.5px;margin:26px 0 8px;color:var(--green);">Common Kenyan Laundry Menu Rates &amp; Margins</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Laundry Service</th>
+              <th>Typical Kenya Price</th>
+              <th>Est. Utility &amp; Soap Cost</th>
+              <th>Tip to Maximize Weekly Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Everyday Clothes (Wash &amp; Fold)</strong></td>
+              <td>KSh 80 &ndash; 120 / kg</td>
+              <td>KSh 25 &ndash; 40 / kg</td>
+              <td>Offer a discounted 5kg &ldquo;Weekly Student / Estate Basket&rdquo; bundle for predictable cash flow.</td>
+            </tr>
+            <tr>
+              <td><strong>Duvet Washing (4&times;6 / 6&times;6)</strong></td>
+              <td>KSh 350 &ndash; 600</td>
+              <td>KSh 90 &ndash; 140</td>
+              <td>Highest-margin weekend service — feature duvet photos at the top of your online menu.</td>
+            </tr>
+            <tr>
+              <td><strong>Sneaker / Shoe Cleaning</strong></td>
+              <td>KSh 150 &ndash; 300 / pair</td>
+              <td>KSh 30 &ndash; 50</td>
+              <td>Great add-on upsell for university students and young professionals.</td>
+            </tr>
+            <tr>
+              <td><strong>BnB &amp; Hostel Linen Contracts</strong></td>
+              <td>Bulk per-load rate</td>
+              <td>Low per-unit cost</td>
+              <td>Track monthly client balances cleanly inside pangaBIZ Madeni &amp; send WhatsApp statements.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LAUNDRY CALCULATOR -->
+    <section id="laundry-calc">
+      <div class="sec-kicker">Interactive Laundry Tool</div>
+      <h2>Estimate Your Monthly Laundromat Profit</h2>
+      <p class="sec-sub">Test how many loads/baskets you wash per day after deducting KPLC tokens, water, detergent, and shop rent.</p>
+
+      <div class="calc-box">
+        <div class="calc-grid">
+          <div>
+            <div class="field">
+              <label for="lOrders"><span>Laundry Orders Per Day (Baskets / Duvets)</span><span id="lOrdersVal">12 orders</span></label>
+              <input id="lOrders" type="range" min="3" max="60" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="lAvg"><span>Average Order Value</span><span id="lAvgVal">KSh 350</span></label>
+              <input id="lAvg" type="range" min="150" max="1500" step="50" value="350">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="lMonthly"><span>Monthly Rent, Power, Water, Soap &amp; Staff</span><span id="lMonthlyVal">KSh 42,000</span></label>
+              <input id="lMonthly" type="range" min="8000" max="200000" step="2000" value="42000">
+            </div>
+          </div>
+
+          <div class="calc-out" aria-live="polite">
+            <div class="calc-metric"><span>Daily Revenue</span><strong id="outLDay">KSh 4,200</strong></div>
+            <div class="calc-metric"><span>Monthly Revenue (26 Days)</span><strong id="outLRev">KSh 109,200</strong></div>
+            <div class="calc-metric highlight"><span>Est. Monthly Net Profit</span><strong id="outLNet">KSh 67,200</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="sec-kicker">Honest KES Pricing</div>
+      <h2>Simple Pricing Built for Kenyan Laundromats</h2>
+      <div class="plan-grid">
+        <div class="plan-card">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Free Starter</span><h3>Starter Free</h3></div>
+              <div class="plan-amount">KSh 0</div>
+            </div>
+            <div class="plan-sub">First 100 recorded tickets free</div>
+            <ul>
+              <li>Offline POS counter &amp; Daily Summary</li>
+              <li>Soap, power, water &amp; personal expense split</li>
+              <li>Optional <strong>KSh 35</strong> Online Menu activation (first 100 orders)</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Start Free</a>
+        </div>
+
+        <div class="plan-card featured">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Most Popular</span><h3>Standard (1 Shop)</h3></div>
+              <div class="plan-amount">KSh 599<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 35/day &middot; KSh 179/wk &middot; KSh 5,990/yr</div>
+            <ul>
+              <li>Unlimited tickets, Drop-off/Delivery &amp; Washing &amp; folding status</li>
+              <li>Madeni Book, Reminders, AI Advisor &amp; Bio Link (<code>/go</code>)</li>
+              <li>Optional add-ons: <strong>+KSh 200</strong> Thermal Printer &middot; <strong>+KSh 200</strong> STK Push</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Choose Standard &rarr;</a>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <div class="plan-head">
+              <div><span class="plan-badge">Up to 5 Outlets</span><h3>Multi-Branch</h3></div>
+              <div class="plan-amount">KSh 2,499<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 24,990/yr (2 months free)</div>
+            <ul>
+              <li>Thermal Printer software &amp; STK Push <strong>included</strong></li>
+              <li>Up to 5 drop-off branches &amp; 10 Staff PINs</li>
+              <li>Tamper/drawer alerts &amp; WhatsApp Executive Digest</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Launch Multi-Branch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section id="faqs">
+      <div class="sec-kicker">Frequently Asked Questions</div>
+      <h2>Questions From Kenyan Laundry &amp; Dry Cleaning Owners</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Does pangaBIZ print individual garment barcode stickers for each shirt?</summary>
+          <p>Not yet &mdash; pangaBIZ tracks laundry per order ticket (e.g., Ticket #ORD-4821: 6kg wash + 1 duvet) with optional 58mm/80mm thermal ticket printing, rather than per-garment barcode stickers.</p>
+        </details>
+        <details>
+          <summary>Can customers order pickup &amp; delivery online?</summary>
+          <p>Yes. Your online laundry menu lets customers select <strong>Drop-off / Pickup</strong> or <strong>Pickup &amp; Delivery</strong>, enter their estate/hostel location, and track when clothes move to <em>Washing &amp; folding</em> and <em>Ready</em>.</p>
+        </details>
+        <details>
+          <summary>How do I track unpaid orders when customers pay on collection?</summary>
+          <p>Log unpaid tickets as Credit (Madeni) on Standard+, record partial deposits, and tap once to send a polite WhatsApp pickup &amp; balance reminder.</p>
+        </details>
+      </div>
+    </section>
 
     <div class="cta-box">
       <h2>Run Your Laundry Smarter From Your Phone</h2>
-      <p>Start free today or unlock online orders, reminders, and Web Push alerts on Standard (KSh 599/month).</p>
-      <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Start Free →</a>
+      <p>Start free today with your first 100 laundry tickets, or message us on WhatsApp for free setup help.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="https://app.pangabiz.co.ke/signup">Start Free Now &rarr;</a>
+        <a class="btn btn-ghost" href="https://wa.me/254758596269?text=Hi%20pangaBIZ%2C%20please%20help%20set%20up%20my%20laundry%20shop." target="_blank" rel="noopener">WhatsApp Setup Help</a>
+      </div>
     </div>
 
     <footer>
-      <div><a href="/">← pangaBIZ Home</a></div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <div><a href="/">&larr; pangaBIZ Home</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div>
+      <div class="footer-links">
         <a href="/fast-food-pos-kenya/">Fast Food POS</a>
         <a href="/kutus/">Kutus Marketplace</a>
         <a href="/duka-pos-kenya/">Duka POS</a>
@@ -117,6 +432,25 @@
         <a href="/loyverse-alternative-kenya/">Loyverse Alternative</a>
       </div>
     </footer>
-  </div>
+  </main>
+
+  <script>
+    (function () {
+      var o = document.getElementById("lOrders"), a = document.getElementById("lAvg"), m = document.getElementById("lMonthly");
+      function fmt(n) { return "KSh " + Math.round(n).toLocaleString("en-KE"); }
+      function upd() {
+        var ord = Number(o.value), avg = Number(a.value), mon = Number(m.value);
+        document.getElementById("lOrdersVal").textContent = ord + " orders";
+        document.getElementById("lAvgVal").textContent = fmt(avg);
+        document.getElementById("lMonthlyVal").textContent = fmt(mon);
+        var day = ord * avg, rev = day * 26, net = rev - mon;
+        document.getElementById("outLDay").textContent = fmt(day);
+        document.getElementById("outLRev").textContent = fmt(rev);
+        document.getElementById("outLNet").textContent = fmt(net);
+      }
+      [o, a, m].forEach(function (el) { if (el) el.addEventListener("input", upd); });
+      upd();
+    })();
+  </script>
 </body>
 </html>

@@ -137,6 +137,39 @@
       </div>
     </div>
 
+    <h2>Popular Kutus Boda Routes &amp; Errand Services</h2>
+    <p style="font-size:14.5px;color:var(--muted);margin-bottom:14px;">Whether you are a <strong>Kirinyaga University (KyU)</strong> student rushing to morning lectures, a Kutus shop owner sending hot fries or groceries to an estate gate, or a commuter heading towards Kerugoya or Kagio, Kutus Boda connects you straight to local riders without middleman app markups.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>KyU Campus &amp; Hostel Drops</h3>
+        <p>Fast, reliable rides between Kirinyaga University main gate, surrounding student hostels, Kutus Market, and Main Stage.</p>
+      </div>
+      <div class="card">
+        <h3>Shop-to-Door Deliveries</h3>
+        <p>Partner directly with Kutus fast-food joints (<a href="/fast-food-pos-kenya/">Fries &amp; Kibandas</a>), <a href="/duka-pos-kenya/">Dukas</a>, water refill shops, pharmacies, and <a href="/laundry-app-kenya/">laundries</a> to deliver orders fast.</p>
+      </div>
+      <div class="card">
+        <h3>Town Errands &amp; Parcel Pickups</h3>
+        <p>Send riders for quick hardware parts, matatu stage parcel drops, gas cylinder refills, or urgent document errands around Kutus &amp; Kirinyaga.</p>
+      </div>
+      <div class="card">
+        <h3>Daily Rider Profit Book</h3>
+        <p>Riders who log trips on pangaBIZ separate daily <strong>fuel, service, oil &amp; loan/owner target</strong> from personal cash so they see real savings every evening.</p>
+      </div>
+    </div>
+
+    <h2>Kutus Boda FAQs</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px;">
+      <details style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;" open>
+        <summary style="font-weight:700;font-size:14.5px;cursor:pointer;">How does a Kutus boda rider get listed here?</summary>
+        <p style="margin-top:8px;font-size:13.5px;color:var(--muted);">Sign up free on pangaBIZ, choose <strong>Boda Boda &amp; Transport</strong>, enter your Kutus stage name and phone number, and activate your listing (optional KSh 35 one-time during your first 100 free trips, or included on Standard). Or WhatsApp +254 758 596 269 for free setup.</p>
+      </details>
+      <details style="background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;">
+        <summary style="font-weight:700;font-size:14.5px;cursor:pointer;">Does pangaBIZ take a cut from my boda fare?</summary>
+        <p style="margin-top:8px;font-size:13.5px;color:var(--muted);">No &mdash; 0% commission per ride. Passengers and shops call or WhatsApp you directly and pay your Cash or M-Pesa number straight.</p>
+      </details>
+    </div>
+
     <section class="cta-box">
       <h2 style="margin-top:0;color:#fff;">Own a Shop or Stage in Kutus?</h2>
       <p>Explore every listed salon, car wash, hotel, BnB, duka, shoe boutique, and auto spares shop on the Kutus Services Marketplace.</p>
@@ -171,7 +204,7 @@
             return;
           }
           grid.innerHTML = list.map(function (r) {
-            var url = "https://app.pangabiz.co.ke/order/" + encodeURIComponent(r.storeSlug || r.id);
+            var url = "https://pangabiz.co.ke/shop/" + encodeURIComponent(r.storeSlug || r.id);
             return (
               '<div class="rider-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
