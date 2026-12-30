@@ -14,7 +14,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pangabiz.co.ke/og-image.jpg">
   <meta name="theme-color" content="#16523A">
-  <link rel="icon" type="image/png" href="/favicon-32.png">
+  <link rel="icon" type="image/png" href="/favicon-circle.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,37 +54,44 @@
   }
   </script>
   <style>
-    :root{--bg:#F8F4EE;--card:#FFFFFF;--border:#E6DED2;--green:#16523A;--green-dark:#0F3C2A;--orange:#F28C28;--text:#1A2420;--muted:#52615A;}
+    :root{--bg:#F8F4EE;--card:#FFFFFF;--border:#E9E1D5;--green:#16523A;--green-dark:#124330;--green-soft:#E6F0EB;--orange:#E67A15;--text:#2B2622;--muted:#6B625A;--heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;--body-font:'Inter',system-ui,-apple-system,sans-serif;}
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;}
-    .wrap{max-width:960px;margin:0 auto;padding:20px 16px 76px;}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;}
-    .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-weight:900;font-size:18px;}
+    html{scroll-behavior:smooth;overflow-x:hidden;}
+    body{font-family:var(--body-font);background:var(--bg);color:var(--text);line-height:1.56;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    h1,h2,h3,.brand{font-family:var(--heading-font);}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(248,244,238,0.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+    .topbar-inner{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .wrap{max-width:980px;margin:0 auto;padding:24px 16px 76px;}
+    .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--green);font-weight:800;font-size:19px;letter-spacing:-.02em;}
+    .brand img{width:26px;height:26px;border-radius:7px;}
     .brand span{color:var(--orange);}
-    .nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;font-weight:800;font-size:13.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;}
+    .nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:11px;font-weight:700;font-size:13px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s;}
     .btn-primary{background:var(--green);color:#fff;}
     .btn-primary:hover{background:var(--green-dark);}
     .btn-orange{background:var(--orange);color:#fff;}
     .btn-ghost{background:#fff;color:var(--text);border-color:var(--border);}
-    .badge{display:inline-block;padding:4px 11px;border-radius:99px;background:#E6F0EB;color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
-    h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin-bottom:10px;letter-spacing:-.02em;}
+    .btn-ghost:hover{border-color:var(--green);color:var(--green);}
+    .badge{display:inline-block;padding:4px 11px;border-radius:99px;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+    h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin-bottom:10px;letter-spacing:-.025em;}
     .lead{font-size:15.5px;color:var(--muted);margin-bottom:20px;max-width:700px;}
-    .boda-spotlight{background:linear-gradient(135deg,#16523A,#0F3C2A);color:#fff;border-radius:20px;padding:20px;margin:18px 0 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border:2px solid var(--orange);}
+    .boda-spotlight{background:linear-gradient(135deg,#16523A,#124330);color:#fff;border-radius:20px;padding:20px;margin:18px 0 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border:2px solid var(--orange);}
     .boda-spotlight h2{font-size:20px;margin:4px 0 4px;color:#fff;}
     .boda-spotlight p{font-size:13.5px;color:rgba(255,255,255,.88);max-width:560px;}
-    .boda-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;}
+    .boda-tag{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--orange);color:#fff;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;}
     .search-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
-    .search-input{flex:1;min-width:220px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border);background:#fff;font-size:14px;color:var(--text);outline:none;}
+    .search-input{flex:1;min-width:220px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--border);background:#fff;font-size:14px;color:var(--text);outline:none;font-family:var(--body-font);}
     .search-input:focus{border-color:var(--green);}
     .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
-    .pill{padding:8px 13px;border-radius:99px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;}
+    .pill{padding:8px 13px;border-radius:99px;border:1.5px solid var(--border);background:#fff;color:var(--text);font-size:12.5px;font-weight:700;cursor:pointer;transition:all .15s;font-family:var(--body-font);}
     .pill.active{background:var(--green);color:#fff;border-color:var(--green);}
-    .pill.highlight{border-color:var(--orange);background:#FFF4E6;color:#9A4C05;}
+    .pill.highlight{border-color:var(--orange);background:#FFF6EB;color:#9A4C05;}
     .pill.highlight.active{background:var(--orange);color:#fff;border-color:var(--orange);}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:30px;}
-    .shop-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;}
-    .shop-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06);}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:30px;}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);}}
+    @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);}}
+    .shop-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;}
+    .shop-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(43,38,34,.08);}
     .shop-banner{height:112px;background:#E6F0EB;background-size:cover;background-position:center;position:relative;}
     .status-chip{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;background:#fff;color:var(--green);}
     .shop-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;}
@@ -92,21 +102,24 @@
     .empty-box{background:#fff;border:1.5px dashed var(--border);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:28px;}
     .empty-box h3{font-size:17px;color:var(--green);margin-bottom:6px;}
     .empty-box p{font-size:13.5px;color:var(--muted);max-width:520px;margin:0 auto 16px;}
-    .cta-box{background:var(--green);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin-top:24px;}
+    .cta-box{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-radius:20px;padding:26px 20px;text-align:center;margin-top:24px;}
+    .cta-box h2{color:#fff;}
     .cta-box p{color:rgba(255,255,255,.88);margin:8px auto 16px;max-width:560px;font-size:14px;}
-    footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;}
-    footer a{color:var(--green);text-decoration:none;font-weight:600;}
+    footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;}
+    footer a{color:var(--green);text-decoration:none;font-weight:700;}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/">panga<span>BIZ</span></a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><img src="/favicon-circle.png?v=2" alt="pangaBIZ" width="26" height="26"><span>panga<span>BIZ</span></span></a>
       <div class="nav-links">
         <a class="btn btn-ghost" href="/kutus-boda/">Kutus Boda</a>
-        <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">List Your Shop Free</a>
+        <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">List Free</a>
       </div>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
 
     <span class="badge">Kutus, Kirinyaga · Live Local Directory</span>
     <h1>Kutus Services Marketplace</h1>

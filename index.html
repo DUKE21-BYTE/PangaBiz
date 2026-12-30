@@ -455,12 +455,12 @@
         /* Footer */
         .pricing-section { padding: 32px 0 48px; }
         @media (min-width: 768px) { .pricing-section { padding: 48px 0 64px; } }
-        .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        @media (min-width: 640px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 600px) { .pricing-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
         @media (min-width: 960px) { .pricing-grid { grid-template-columns: repeat(4, 1fr); } }
         .price-card {
             background: #fff; border: 1.5px solid var(--card-border);
-            border-radius: 14px; padding: 12px 11px; display: flex; flex-direction: column; gap: 6px;
+            border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
             cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
             position: relative;
         }
@@ -525,13 +525,13 @@
         @media (prefers-reduced-motion: reduce) {
             .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
         }
-        @media (max-width: 639px) {
-            .price-card .price-name { font-size: 14px; }
-            .price-card .price-amount { font-size: 19px; }
-            .price-card .price-sub { font-size: 11px; }
-            .price-card .price-list { font-size: 11px; line-height: 1.35; padding-left: 14px; }
-            .price-card .price-tag { font-size: 9px; padding: 2px 7px; }
-            .price-card .btn-sm { padding: 7px 8px; font-size: 11px; }
+        @media (max-width: 599px) {
+            .price-card .price-name { font-size: 16px; }
+            .price-card .price-amount { font-size: 22px; }
+            .price-card .price-sub { font-size: 12px; }
+            .price-card .price-list { font-size: 12.5px; line-height: 1.45; gap: 5px; }
+            .price-card .price-tag { font-size: 10px; padding: 2px 8px; }
+            .price-card .btn-sm { padding: 10px 12px; font-size: 13px; width: 100%; }
         }
         .price-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-green); }
         .price-name { font-family: var(--heading-font); font-size: 18px; font-weight: 800; color: var(--text-main); }
