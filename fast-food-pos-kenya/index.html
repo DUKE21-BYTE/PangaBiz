@@ -15,7 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://pangabiz.co.ke/og-image.jpg">
   <meta name="theme-color" content="#16523A">
-  <link rel="icon" type="image/png" href="/favicon-32.png">
+  <link rel="icon" type="image/png" href="/favicon-circle.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -96,19 +99,22 @@
       --bg:#F8F4EE;
       --surface:#FFFFFF;
       --surface-soft:#F2ECE2;
-      --border:#E4DBCE;
+      --border:#E9E1D5;
       --green:#16523A;
-      --green-dark:#0E3A28;
-      --green-soft:#E7F2EC;
-      --orange:#E67A1E;
-      --orange-soft:#FFF2E4;
-      --text:#18231E;
-      --muted:#51615A;
-      --shadow:0 10px 30px rgba(22,82,58,0.08);
+      --green-dark:#124330;
+      --green-soft:#E6F0EB;
+      --orange:#E67A15;
+      --orange-soft:#FFF6EB;
+      --text:#2B2622;
+      --muted:#6B625A;
+      --heading-font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+      --body-font:'Inter',system-ui,-apple-system,sans-serif;
+      --shadow:0 10px 28px rgba(43,38,34,0.06);
     }
     *{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;}
+    html{scroll-behavior:smooth;overflow-x:hidden;}
+    body{font-family:var(--body-font);background:var(--bg);color:var(--text);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+    h1,h2,h3,.brand,.plan-amount,.tier-price{font-family:var(--heading-font);}
     a{color:var(--green);}
 
     /* Sticky Header */
@@ -183,14 +189,16 @@
     .shot-media .phone-frame img{border-radius:17px;}
 
     /* Info Cards & Grids */
-    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px;}
-    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:18px;}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:0 4px 16px rgba(22,82,58,0.04);}
-    .card h3{font-size:16.5px;color:var(--green);margin-bottom:8px;}
-    .card p,.card li{font-size:14px;color:var(--muted);}
+    .grid-3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr);gap:16px;}}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:720px){.grid-2{grid-template-columns:repeat(2,1fr);gap:18px;}}
+    .card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(43,38,34,0.04);}
+    .card h3{font-size:16px;color:var(--green);margin-bottom:6px;}
+    .card p,.card li{font-size:13.5px;color:var(--muted);}
     .card ul{padding-left:18px;margin-top:8px;}
-    .card li{margin-bottom:6px;}
-    .tier-price{font-size:20px;font-weight:900;color:var(--text);margin:4px 0 8px;}
+    .card li{margin-bottom:5px;}
+    .tier-price{font-size:19px;font-weight:800;color:var(--text);margin:4px 0 6px;}
 
     /* Tables */
     .table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:18px;margin:18px 0;box-shadow:0 4px 16px rgba(22,82,58,0.04);}
@@ -215,16 +223,21 @@
     .calc-metric.highlight strong{font-size:25px;color:#FFD089;}
     .calc-note{font-size:11.5px;color:rgba(255,255,255,0.75);margin-top:10px;}
 
-    /* Plans Strip */
-    .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:18px;}
-    .plan-card{background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;}
-    .plan-card.featured{border-color:var(--green);background:linear-gradient(180deg,#f5fbf8 0%,#ffffff 100%);box-shadow:var(--shadow);}
-    .plan-badge{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:var(--orange-soft);color:var(--orange);margin-bottom:8px;}
-    .plan-card h3{font-size:17px;color:var(--text);}
-    .plan-amount{font-size:24px;font-weight:900;color:var(--green);margin:6px 0 4px;}
-    .plan-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px;}
-    .plan-card ul{padding-left:18px;font-size:13.5px;color:var(--muted);margin-bottom:16px;}
-    .plan-card li{margin-bottom:5px;}
+    /* Plans Strip — compact 1-col stack on mobile, 3-col on desktop */
+    .plan-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+    @media(min-width:820px){.plan-grid{grid-template-columns:repeat(3,1fr);gap:16px;}}
+    .plan-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;}
+    @media(min-width:820px){.plan-card{padding:20px;}}
+    .plan-card.featured{border-color:var(--green);background:#F6FAF7;box-shadow:var(--shadow);}
+    .plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .plan-badge{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:var(--orange-soft);color:var(--orange);white-space:nowrap;}
+    .plan-card.featured .plan-badge{background:var(--green);color:#fff;}
+    .plan-card h3{font-size:16.5px;color:var(--text);margin-top:6px;}
+    .plan-amount{font-size:22px;font-weight:800;color:var(--green);line-height:1.15;margin-top:4px;}
+    .plan-sub{font-size:12.5px;color:var(--muted);margin:3px 0 10px;}
+    .plan-card ul{padding-left:16px;font-size:13px;color:var(--muted);line-height:1.45;}
+    .plan-card li{margin-bottom:4px;}
+    .plan-card .btn{width:100%;padding:10px 14px;font-size:13.5px;}
 
     /* FAQ Accordion */
     .faq-list{display:flex;flex-direction:column;gap:10px;}
@@ -600,15 +613,19 @@
       <div class="plan-grid">
         <div class="plan-card">
           <div>
-            <span class="plan-badge">Start Today</span>
-            <h3>Starter Free</h3>
-            <div class="plan-amount">KSh 0</div>
+            <div class="plan-head">
+              <div>
+                <span class="plan-badge">Free Starter</span>
+                <h3>Starter Free</h3>
+              </div>
+              <div class="plan-amount">KSh 0</div>
+            </div>
             <div class="plan-sub">Up to 100 recorded sales free</div>
             <ul>
-              <li>Fast 3-second offline POS counter</li>
+              <li>3-second offline POS &amp; Daily Summary</li>
               <li>Business &amp; Personal expense tracking</li>
-              <li>Daily Summary &amp; text-only Notebook</li>
-              <li>Optional <strong>KSh 35 one-time</strong> Online Menu activation during first 100 sales</li>
+              <li>Text-only Notebook, History &amp; CSV/JSON export</li>
+              <li>Optional <strong>KSh 35</strong> Online Menu activation (first 100 sales)</li>
             </ul>
           </div>
           <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Start Free</a>
@@ -616,16 +633,19 @@
 
         <div class="plan-card featured">
           <div>
-            <span class="plan-badge">Most Popular for Food Joints</span>
-            <h3>Standard (1 Shop)</h3>
-            <div class="plan-amount">KSh 599<span style="font-size:14px;font-weight:700;color:var(--muted);">/mo</span></div>
-            <div class="plan-sub">Or KSh 35/day &middot; KSh 179/week &middot; KSh 5,990/yr</div>
+            <div class="plan-head">
+              <div>
+                <span class="plan-badge">Most Popular</span>
+                <h3>Standard (1 Shop)</h3>
+              </div>
+              <div class="plan-amount">KSh 599<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 35/day &middot; KSh 179/wk &middot; KSh 5,990/yr</div>
             <ul>
               <li>Unlimited sales, expenses &amp; Daily/Weekly/Monthly reports</li>
               <li>Online Menu, Dine-in/Pickup/Delivery &amp; 5/10/15m alerts</li>
-              <li>Voice &amp; Photo Notebook, AI Business Advisor &amp; Madeni Book</li>
-              <li>Bio Link (<code>pangabiz.co.ke/go</code>) &amp; up to 2 Staff PINs</li>
-              <li>Optional monthly add-ons: <strong>+KSh 200</strong> Receipt Printer/Barcode software &middot; <strong>+KSh 200</strong> Direct-to-Till STK Push</li>
+              <li>Voice/Photo Notebook, AI Advisor, Madeni &amp; Bio Link</li>
+              <li>Add-ons: <strong>+KSh 200</strong> Printer/Barcode &middot; <strong>+KSh 200</strong> STK Push</li>
             </ul>
           </div>
           <a class="btn btn-primary" href="https://app.pangabiz.co.ke/signup">Choose Standard &rarr;</a>
@@ -633,15 +653,19 @@
 
         <div class="plan-card">
           <div>
-            <span class="plan-badge">Growing Brands</span>
-            <h3>Multi-Branch</h3>
-            <div class="plan-amount">KSh 2,499<span style="font-size:14px;font-weight:700;color:var(--muted);">/mo</span></div>
-            <div class="plan-sub">Up to 5 outlets &middot; KSh 24,990/yr</div>
+            <div class="plan-head">
+              <div>
+                <span class="plan-badge">Up to 5 Outlets</span>
+                <h3>Multi-Branch</h3>
+              </div>
+              <div class="plan-amount">KSh 2,499<span style="font-size:13px;font-weight:700;color:var(--muted);">/mo</span></div>
+            </div>
+            <div class="plan-sub">Or KSh 24,990/yr (2 months free)</div>
             <ul>
-              <li>Everything in Standard for up to 5 branches</li>
-              <li>Receipt Printer/Barcode software &amp; Direct-to-Till STK Push <strong>included</strong></li>
-              <li>Up to 10 Staff accounts + tamper &amp; drawer shortage alerts</li>
-              <li>Multi-Branch Command Center &amp; WhatsApp Executive Digest</li>
+              <li>Everything in Standard for up to 5 locations</li>
+              <li>Printer/Barcode software &amp; Direct-to-Till STK <strong>included</strong></li>
+              <li>Up to 10 Staff PINs + tamper &amp; drawer shortage alerts</li>
+              <li>Command Center &amp; 1-tap WhatsApp Executive Digest</li>
             </ul>
           </div>
           <a class="btn btn-ghost" href="https://app.pangabiz.co.ke/signup">Launch Multi-Branch</a>
