@@ -4,6 +4,8 @@
 
 ## Official URLs
 - Landing Page: https://pangabiz.co.ke/
+- Kutus Services Marketplace: https://pangabiz.co.ke/kutus/
+- Kutus Boda Boda & Delivery Directory: https://pangabiz.co.ke/kutus-boda/
 - Fries, Fast Food & Kibanda POS Guide: https://pangabiz.co.ke/fast-food-pos-kenya/
 - Duka POS Guide: https://pangabiz.co.ke/duka-pos-kenya/
 - Salon, Lash & Nail Tech Booking Guide: https://pangabiz.co.ke/salon-booking-app-kenya/
@@ -49,10 +51,10 @@ pangaBIZ solves this with:
 - Privacy: Built for Kenya Data Protection Act (KDPA 2019); no ad tracking or selling of merchant/customer data
 
 ## Pricing (KES — No Hidden USD Add-Ons)
-- **Starter Free:** KSh 0 (up to 100 sales/month, 1 shop, owner only, offline POS, Madeni book, daily summary)
-- **Pay-As-You-Go:** KSh 35/day or KSh 179/week (unlimited sales on active days, Budget & Money Split, Ask Your Notebook AI)
-- **Standard:** KSh 599/month or KSh 5,990/year (2 months free) — unlimited sales, 2 staff PINs, Online Storefront & Service Bookings, Link Page (`pangabiz.co.ke/go`), Reminders, Thermal Printer & Barcode Hub, Ask Your Notebook, M-Pesa STK Push (Monthly/Annual)
-- **Multi-Branch:** KSh 2,499/month or KSh 24,990/year (2 months free) — up to 5 shops from one HQ dashboard, up to 10 staff accounts, role controls, approvals, and stock transfers
+- **Starter Free:** KSh 0 (up to 100 sales free, 1 shop, owner only, offline POS, Business/Personal expenses, Daily summary, text-only Notebook without voice/image upload; optional KSh 35 one-time Online Menu activation valid until 100 sales)
+- **Pay-As-You-Go:** KSh 35/day or KSh 179/week (unlimited sales on active days, full Voice/Photo Notebook, AI Advisor, Weekly/Monthly summaries, Madeni, Reminders, Budget Split, Online Menu)
+- **Standard:** KSh 599/month or KSh 5,990/year (2 months free) — unlimited sales, 2 staff PINs, full Voice/Photo Notebook, AI Advisor, Weekly/Monthly summaries, Madeni, Reminders, Budget Split, Online Menu & Bio Link (`pangabiz.co.ke/go`). Optional Monthly Add-ons: +KSh 200/mo Barcode Scanner, SKU codes & Receipt Printer software (KSh 799/mo); +KSh 200/mo Direct-to-Till M-Pesa STK Push (KSh 999/mo with both).
+- **Multi-Branch:** KSh 2,499/month or KSh 24,990/year (2 months free) — up to 5 shops from one HQ dashboard, Barcode/SKU & Receipt Printer software included, Direct-to-Till STK Push included, up to 10 staff accounts, role controls, tamper & low-stock alerts, and stock transfers
 
 ## Important Clarification
 pangaBIZ is a digital record-keeping notebook, POS counter, booking, and online ordering platform. It does not hold merchant funds and does not issue KRA eTIMS tax invoices.
