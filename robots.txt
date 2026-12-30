@@ -21,3 +21,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://pangabiz.co.ke/sitemap.xml
+Sitemap: https://pangabiz.co.ke/shop-sitemap.xml
