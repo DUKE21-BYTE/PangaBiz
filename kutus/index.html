@@ -87,18 +87,40 @@
     .pill.active{background:var(--green);color:#fff;border-color:var(--green);}
     .pill.highlight{border-color:var(--orange);background:#FFF6EB;color:#9A4C05;}
     .pill.highlight.active{background:var(--orange);color:#fff;border-color:var(--orange);}
-    .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:30px;}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;}
+    .section-head h2{font-size:18px;font-weight:800;letter-spacing:-.015em;color:var(--text);}
+    .section-count{font-size:12.5px;font-weight:600;color:var(--muted);}
+    .rail-section{margin-bottom:28px;}
+    .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:2px 16px 8px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .rail::-webkit-scrollbar{display:none;}
+    .rail .shop-card{width:78vw;max-width:300px;flex:0 0 auto;scroll-snap-align:start;}
+    @media(min-width:640px){.rail{margin:0;padding:2px 0 8px;scroll-padding-inline:0;}.rail .shop-card{width:270px;}}
+    .grid{display:grid;grid-template-columns:1fr;gap:24px 18px;margin-bottom:30px;}
     @media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr);}}
     @media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr);}}
-    .shop-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;}
-    .shop-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(43,38,34,.08);}
-    .shop-banner{height:112px;background:#E6F0EB;background-size:cover;background-position:center;position:relative;}
-    .status-chip{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;background:#fff;color:var(--green);}
-    .shop-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;}
-    .shop-cat{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--orange);letter-spacing:.04em;}
-    .shop-body h3{font-size:16px;color:var(--text);}
-    .shop-body p{font-size:13px;color:var(--muted);}
-    .shop-meta{font-size:12px;color:var(--muted);margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);}
+    .shop-card{position:relative;display:flex;flex-direction:column;background:transparent;border:none;box-shadow:none;}
+    .shop-card-link{display:block;text-decoration:none;color:inherit;}
+    .shop-photo{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#E6F0EB;}
+    .shop-photo-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease;}
+    .shop-card-link:hover .shop-photo-img{transform:scale(1.03);}
+    .shop-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;transition:transform .25s ease;}
+    .shop-card-link:hover .shop-fallback{transform:scale(1.03);}
+    .shop-logo-wrap{width:62px;height:62px;border-radius:16px;background:rgba(255,255,255,0.95);padding:5px;box-shadow:0 4px 14px rgba(0,0,0,0.16);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    .shop-logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;}
+    .shop-initial-badge{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-weight:800;font-size:20px;color:#fff;}
+    .shop-cat-badge{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,0.82);}
+    .status-pill{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:66%;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#1A1614;font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .status-dot{width:6px;height:6px;border-radius:99px;background:#16A34A;flex-shrink:0;}
+    .heart-btn{position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:99px;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(20,18,16,0.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:transform .15s,background .15s;}
+    .heart-btn:hover{transform:scale(1.06);background:rgba(20,18,16,0.55);}
+    .heart-btn.saved{background:rgba(255,255,255,0.95);color:#E11D48;box-shadow:0 2px 8px rgba(0,0,0,0.14);}
+    .shop-info{padding-top:10px;display:flex;flex-direction:column;gap:2px;}
+    .shop-line1{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+    .shop-name{font-family:var(--heading-font);font-size:15px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+    .shop-card-link:hover .shop-name{color:var(--green);}
+    .shop-rating{font-size:13px;font-weight:800;color:#1A1614;white-space:nowrap;flex-shrink:0;}
+    .shop-line2{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .shop-line3{font-size:12.5px;color:var(--muted);opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
     .empty-box{background:#fff;border:1.5px dashed var(--border);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:28px;}
     .empty-box h3{font-size:17px;color:var(--green);margin-bottom:6px;}
     .empty-box p{font-size:13.5px;color:var(--muted);max-width:520px;margin:0 auto 16px;}
@@ -141,6 +163,12 @@
     <div id="categoryPills" class="pills" role="tablist" aria-label="Kutus service categories"></div>
 
     <div id="statusText" style="font-size:13px;color:var(--muted);margin-bottom:14px;font-weight:600;">Loading live Kutus shops...</div>
+    <section id="savedSection" class="rail-section" style="display:none;" aria-label="Saved Kutus shops"></section>
+    <section id="featuredSection" class="rail-section" style="display:none;" aria-label="Featured in Kutus"></section>
+    <div id="allSectionHead" class="section-head" style="display:none;">
+      <h2 id="allSectionTitle">All live shops</h2>
+      <span id="allSectionCount" class="section-count"></span>
+    </div>
     <div id="shopGrid" class="grid"></div>
     <div id="emptyState" class="empty-box" style="display:none;"></div>
 
@@ -221,6 +249,16 @@
 
   <script>
     (function () {
+      var SAVED_STORAGE_KEY = "pangabiz_kutus_saved_shops";
+      var GRADIENTS = [
+        "linear-gradient(135deg,#16523A 0%,#1F7A56 100%)",
+        "linear-gradient(135deg,#9A4C05 0%,#E67A15 100%)",
+        "linear-gradient(135deg,#1F3A3D 0%,#2B6CB0 100%)",
+        "linear-gradient(135deg,#4A3525 0%,#B45309 100%)",
+        "linear-gradient(135deg,#1E4E46 0%,#0F766E 100%)",
+        "linear-gradient(135deg,#6B2D3C 0%,#C2410C 100%)"
+      ];
+
       var CATEGORIES = [
         { id: "all", label: "All Kutus Services", keys: [] },
         { id: "boda", label: "Kutus Boda", keys: ["boda", "transport"], highlight: true },
@@ -240,11 +278,48 @@
 
       var activeCat = "all";
       var allShops = [];
+      var savedIds = loadSavedIds();
       var pillsEl = document.getElementById("categoryPills");
+      var savedEl = document.getElementById("savedSection");
+      var featuredEl = document.getElementById("featuredSection");
+      var allHeadEl = document.getElementById("allSectionHead");
+      var allTitleEl = document.getElementById("allSectionTitle");
+      var allCountEl = document.getElementById("allSectionCount");
       var gridEl = document.getElementById("shopGrid");
       var emptyEl = document.getElementById("emptyState");
       var statusEl = document.getElementById("statusText");
       var searchEl = document.getElementById("searchInput");
+
+      function loadSavedIds() {
+        try {
+          var raw = window.localStorage.getItem(SAVED_STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.filter(function (x) { return typeof x === "string"; }) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function persistSavedIds(ids) {
+        try {
+          window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(ids));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      function toggleSave(shopId) {
+        if (!shopId) return;
+        var idx = savedIds.indexOf(shopId);
+        if (idx === -1) {
+          savedIds = [shopId].concat(savedIds);
+        } else {
+          savedIds = savedIds.filter(function (id) { return id !== shopId; });
+        }
+        persistSavedIds(savedIds);
+        renderShops();
+      }
 
       function esc(s) {
         return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -252,10 +327,34 @@
         });
       }
 
+      function safeImageUrl(url) {
+        if (!url || typeof url !== "string") return "";
+        var trimmed = url.trim();
+        if (/^https:\/\//i.test(trimmed)) return trimmed;
+        if (/^\/(?!\/)/.test(trimmed)) return trimmed;
+        return "";
+      }
+
+      function pickGradient(seed) {
+        var str = String(seed || "kutus");
+        var hash = 0;
+        for (var i = 0; i < str.length; i += 1) {
+          hash = ((hash * 31) + str.charCodeAt(i)) | 0;
+        }
+        return GRADIENTS[Math.abs(hash) % GRADIENTS.length];
+      }
+
+      function formatCategory(raw) {
+        return String(raw || "")
+          .replace(/_/g, " ")
+          .trim()
+          .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+      }
+
       function renderPills() {
         pillsEl.innerHTML = CATEGORIES.map(function (c) {
           var cls = "pill" + (c.highlight ? " highlight" : "") + (c.id === activeCat ? " active" : "");
-          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '">' + esc(c.label) + "</button>";
+          return '<button type="button" class="' + cls + '" data-cat="' + esc(c.id) + '">' + esc(c.label) + "</button>";
         }).join("");
         pillsEl.querySelectorAll("button").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -272,9 +371,95 @@
         return catObj.keys.some(function (k) { return hay.indexOf(k) !== -1; });
       }
 
+      function buildCardHtml(shop) {
+        var slugOrId = shop.storeSlug || shop.id;
+        var url = "https://pangabiz.co.ke/shop/" + encodeURIComponent(slugOrId);
+        var bannerSrc = safeImageUrl(shop.bannerUrl);
+        var logoSrc = safeImageUrl(shop.logoUrl);
+        var gradient = pickGradient(shop.id || shop.name);
+        var initial = String(shop.name || "K").trim().charAt(0).toUpperCase();
+        var catLabel = formatCategory(shop.businessType);
+        var isSaved = savedIds.indexOf(shop.id) !== -1;
+
+        var pillText = shop.isVerified
+          ? "Featured"
+          : (shop.isOpenNow ? "Open now" : (shop.hoursLabel || "View menu"));
+        var pillDot = shop.isOpenNow && !shop.isVerified ? '<span class="status-dot"></span>' : "";
+
+        var hasRating =
+          typeof shop.reviewCount === "number" &&
+          shop.reviewCount > 0 &&
+          typeof shop.averageRating === "number" &&
+          shop.averageRating > 0;
+
+        var ratingHtml = hasRating
+          ? '<span class="shop-rating">&#9733; ' + Number(shop.averageRating).toFixed(1) + "</span>"
+          : "";
+
+        var areaText =
+          shop.location ||
+          (Array.isArray(shop.deliveryAreas) && shop.deliveryAreas.length > 0
+            ? shop.deliveryAreas.slice(0, 2).join(", ")
+            : "Kutus, Kirinyaga");
+
+        var line3Text = hasRating
+          ? (catLabel || "Kutus Shop") + " · " + Number(shop.reviewCount) + (Number(shop.reviewCount) === 1 ? " review" : " reviews")
+          : (catLabel || (shop.isOpenNow ? "Open now" : "Kutus Marketplace"));
+
+        var fallbackInner =
+          (logoSrc
+            ? '<div class="shop-logo-wrap"><img src="' + esc(logoSrc) + '" loading="lazy" alt="' + esc(shop.name) + ' logo" onerror="var p=this.parentElement;if(p){p.style.display=\'none\';if(p.nextElementSibling)p.nextElementSibling.style.display=\'flex\';}"></div>' +
+              '<div class="shop-initial-badge" style="display:none;">' + esc(initial) + "</div>"
+            : '<div class="shop-initial-badge">' + esc(initial) + "</div>") +
+          (catLabel ? '<span class="shop-cat-badge">' + esc(catLabel) + "</span>" : "");
+
+        var mediaHtml = bannerSrc
+          ? '<img class="shop-photo-img" src="' + esc(bannerSrc) + '" loading="lazy" alt="' + esc(shop.name) + '" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'flex\';">' +
+            '<div class="shop-fallback" style="display:none;background:' + gradient + ';">' + fallbackInner + "</div>"
+          : '<div class="shop-fallback" style="background:' + gradient + ';">' + fallbackInner + "</div>";
+
+        var heartSvg =
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (isSaved ? "currentColor" : "none") + '" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>' +
+          "</svg>";
+
+        return (
+          '<article class="shop-card">' +
+            '<a class="shop-card-link" href="' + url + '" target="_blank" rel="noopener">' +
+              '<div class="shop-photo">' +
+                mediaHtml +
+                '<span class="status-pill">' + pillDot + esc(pillText) + "</span>" +
+              "</div>" +
+              '<div class="shop-info">' +
+                '<div class="shop-line1">' +
+                  '<h3 class="shop-name">' + esc(shop.name) + "</h3>" +
+                  ratingHtml +
+                "</div>" +
+                '<p class="shop-line2">' + esc(areaText) + "</p>" +
+                '<p class="shop-line3">' + esc(line3Text) + "</p>" +
+              "</div>" +
+            "</a>" +
+            '<button type="button" class="heart-btn' + (isSaved ? " saved" : "") + '" data-shop-id="' + esc(shop.id) + '" aria-label="' + esc(isSaved ? "Remove " + shop.name + " from saved" : "Save " + shop.name) + '" aria-pressed="' + (isSaved ? "true" : "false") + '">' +
+              heartSvg +
+            "</button>" +
+          "</article>"
+        );
+      }
+
+      function bindHeartButtons(container) {
+        container.querySelectorAll(".heart-btn").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSave(btn.getAttribute("data-shop-id") || "");
+          });
+        });
+      }
+
       function renderShops() {
         var catObj = CATEGORIES.find(function (c) { return c.id === activeCat; }) || CATEGORIES[0];
         var q = (searchEl.value || "").trim().toLowerCase();
+        var isFiltering = Boolean(q || catObj.id !== "all");
         var list = allShops.filter(function (s) {
           if (!matchesCategory(s, catObj)) return false;
           if (!q) return true;
@@ -285,6 +470,11 @@
         statusEl.textContent = list.length + " live " + (list.length === 1 ? "business" : "businesses") + " in Kutus" + (catObj.id !== "all" ? " · " + catObj.label : "");
 
         if (list.length === 0) {
+          savedEl.style.display = "none";
+          savedEl.innerHTML = "";
+          featuredEl.style.display = "none";
+          featuredEl.innerHTML = "";
+          allHeadEl.style.display = "none";
           gridEl.innerHTML = "";
           emptyEl.style.display = "block";
           var catName = catObj.id === "all" ? "Kutus business" : catObj.label;
@@ -301,39 +491,46 @@
         }
 
         emptyEl.style.display = "none";
-        gridEl.innerHTML = list.map(function (shop) {
-          var slugOrId = shop.storeSlug || shop.id;
-          var url = "https://pangabiz.co.ke/shop/" + encodeURIComponent(slugOrId);
-          var bannerStyle = shop.bannerUrl ? ' style="background-image:url(\'' + esc(shop.bannerUrl) + '\')"' : "";
-          var statusLabel = shop.isOpenNow ? "Open now" : (shop.hoursLabel || "View hours");
-          var ratingHtml =
-            shop.reviewCount && shop.reviewCount > 0 && shop.averageRating
-              ? '<span style="font-size:12.5px;font-weight:800;color:#1A1614;white-space:nowrap;">&#9733; ' +
-                Number(shop.averageRating).toFixed(1) +
-                ' <span style="font-weight:500;color:#6B625A;font-size:11.5px;">(' +
-                Number(shop.reviewCount) +
-                ")</span></span>"
-              : "";
-          return (
-            '<article class="shop-card">' +
-              '<div class="shop-banner"' + bannerStyle + '>' +
-                '<span class="status-chip">' + esc(statusLabel) + "</span>" +
-              "</div>" +
-              '<div class="shop-body">' +
-                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-                  '<span class="shop-cat">' + esc((shop.businessType || "Shop").replace(/_/g, " ")) + "</span>" +
-                  ratingHtml +
-                "</div>" +
-                "<h3>" + esc(shop.name) + "</h3>" +
-                (shop.tagline ? "<p>" + esc(shop.tagline) + "</p>" : "") +
-                '<div class="shop-meta">' +
-                  "<span>" + esc(shop.location || "Kutus, Kirinyaga") + "</span>" +
-                  '<a class="btn btn-primary" style="padding:7px 12px;font-size:12px;" href="' + url + '" target="_blank" rel="noopener">Open Shop →</a>' +
-                "</div>" +
-              "</div>" +
-            "</article>"
-          );
-        }).join("");
+
+        var savedList = !isFiltering
+          ? allShops.filter(function (s) { return savedIds.indexOf(s.id) !== -1; })
+          : [];
+
+        if (savedList.length > 0) {
+          savedEl.style.display = "block";
+          savedEl.innerHTML =
+            '<div class="section-head"><h2>Saved</h2><span class="section-count">' + savedList.length + (savedList.length === 1 ? " shop" : " shops") + "</span></div>" +
+            '<div class="rail">' + savedList.map(buildCardHtml).join("") + "</div>";
+          bindHeartButtons(savedEl);
+        } else {
+          savedEl.style.display = "none";
+          savedEl.innerHTML = "";
+        }
+
+        if (!isFiltering && list.length > 0) {
+          var featuredList = list.slice().sort(function (a, b) {
+            var score = function (s) {
+              return (s.isVerified ? 4 : 0) + (safeImageUrl(s.bannerUrl) ? 2 : 0) + (s.reviewCount > 0 ? 2 : 0) + (s.isOpenNow ? 1 : 0);
+            };
+            return score(b) - score(a);
+          }).slice(0, 10);
+
+          featuredEl.style.display = "block";
+          featuredEl.innerHTML =
+            '<div class="section-head"><h2>Featured in Kutus</h2><span class="section-count">Swipe to explore →</span></div>' +
+            '<div class="rail">' + featuredList.map(buildCardHtml).join("") + "</div>";
+          bindHeartButtons(featuredEl);
+        } else {
+          featuredEl.style.display = "none";
+          featuredEl.innerHTML = "";
+        }
+
+        allHeadEl.style.display = "flex";
+        allTitleEl.textContent = isFiltering ? "Matching shops" : "All live shops";
+        allCountEl.textContent = list.length + (list.length === 1 ? " shop" : " shops");
+
+        gridEl.innerHTML = list.map(buildCardHtml).join("");
+        bindHeartButtons(gridEl);
       }
 
       searchEl.addEventListener("input", renderShops);
