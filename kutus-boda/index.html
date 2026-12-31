@@ -205,6 +205,10 @@
           }
           grid.innerHTML = list.map(function (r) {
             var url = "https://pangabiz.co.ke/shop/" + encodeURIComponent(r.storeSlug || r.id);
+            var ratingBit =
+              r.reviewCount && r.reviewCount > 0 && r.averageRating
+                ? ' · <strong style="color:#1A1614;">&#9733; ' + Number(r.averageRating).toFixed(1) + "</strong> (" + Number(r.reviewCount) + ")"
+                : "";
             return (
               '<div class="rider-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
@@ -213,7 +217,7 @@
                 "</div>" +
                 '<p style="font-size:13px;color:var(--muted);">' + esc(r.tagline || "Kutus Boda rides & deliveries") + "</p>" +
                 '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;">' +
-                  '<span style="font-size:12px;color:var(--muted);">' + esc(r.location || "Kutus Stage") + "</span>" +
+                  '<span style="font-size:12px;color:var(--muted);">' + esc(r.location || "Kutus Stage") + ratingBit + "</span>" +
                   '<a class="btn btn-primary" style="padding:7px 12px;font-size:12px;" href="' + url + '" target="_blank" rel="noopener">Book / Contact →</a>' +
                 "</div>" +
               "</div>"

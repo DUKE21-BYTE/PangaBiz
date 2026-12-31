@@ -306,13 +306,24 @@
           var url = "https://pangabiz.co.ke/shop/" + encodeURIComponent(slugOrId);
           var bannerStyle = shop.bannerUrl ? ' style="background-image:url(\'' + esc(shop.bannerUrl) + '\')"' : "";
           var statusLabel = shop.isOpenNow ? "Open now" : (shop.hoursLabel || "View hours");
+          var ratingHtml =
+            shop.reviewCount && shop.reviewCount > 0 && shop.averageRating
+              ? '<span style="font-size:12.5px;font-weight:800;color:#1A1614;white-space:nowrap;">&#9733; ' +
+                Number(shop.averageRating).toFixed(1) +
+                ' <span style="font-weight:500;color:#6B625A;font-size:11.5px;">(' +
+                Number(shop.reviewCount) +
+                ")</span></span>"
+              : "";
           return (
             '<article class="shop-card">' +
               '<div class="shop-banner"' + bannerStyle + '>' +
                 '<span class="status-chip">' + esc(statusLabel) + "</span>" +
               "</div>" +
               '<div class="shop-body">' +
-                '<span class="shop-cat">' + esc((shop.businessType || "Shop").replace(/_/g, " ")) + "</span>" +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                  '<span class="shop-cat">' + esc((shop.businessType || "Shop").replace(/_/g, " ")) + "</span>" +
+                  ratingHtml +
+                "</div>" +
                 "<h3>" + esc(shop.name) + "</h3>" +
                 (shop.tagline ? "<p>" + esc(shop.tagline) + "</p>" : "") +
                 '<div class="shop-meta">' +
